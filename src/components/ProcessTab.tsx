@@ -34,7 +34,7 @@ const TAG_META: Record<
   },
   ai_point: {
     label: 'Точка автоматизации / ИИ',
-    badgeClass: 'bg-[#9A6F1D]/10 text-[#9A6F1D] border-[#9A6F1D]/30',
+    badgeClass: 'bg-[#855C12]/10 text-[#855C12] border-[#855C12]/35',
   },
   human_control: {
     label: 'Контроль человека',
@@ -42,7 +42,7 @@ const TAG_META: Record<
   },
   standard: {
     label: 'Обычный шаг',
-    badgeClass: 'bg-[#E5E2DC] text-[#52575C] border-[#D5CFC5]',
+    badgeClass: 'bg-[#E5E2DC] text-[#3A4046] border-[#D5CFC5]',
   },
 };
 
@@ -69,7 +69,7 @@ export function ProcessTab({
 
   const safeVol = Math.max(0, volumePerMonth);
   const safeRate = Math.max(0, hourlyRateKzt);
-  const useGridTwoCols = fontScale === '115' || fontScale === '130';
+  const useGridTwoCols = fontScale >= 1;
 
   const renderChain = (
     phase: 'as_is' | 'to_be',
@@ -85,23 +85,23 @@ export function ProcessTab({
       <section className="bg-white border border-[#E2DDD4] rounded-[10px] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E5E2DC]">
           <div className="min-w-0">
-            <h2 className="text-base font-semibold text-[#16181A]">{phaseTitle}</h2>
-            <p className="text-xs text-[#52575C] mt-0.5">{phaseSubtitle}</p>
+            <h2 className="fs-h2 font-semibold text-[#0F1113]">{phaseTitle}</h2>
+            <p className="fs-body text-[#3A4046] mt-0.5">{phaseSubtitle}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3 sm:gap-4 w-full sm:w-auto justify-between sm:justify-end">
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 tabular-nums">
               <div className="sm:text-right">
-                <div className="text-[11px] text-[#52575C]">Цикл / 1 оп.</div>
-                <div className="text-sm sm:text-base font-semibold text-[#16181A]">
+                <div className="fs-caption text-[#3A4046]">Цикл / 1 оп.</div>
+                <div className="fs-h2 font-semibold text-[#0F1113]">
                   {formatSpaceNumber(totalMinutes, 1)} мин
                 </div>
               </div>
               <div className="sm:text-right">
-                <div className="text-[11px] text-[#52575C]">
+                <div className="fs-caption text-[#3A4046]">
                   {phase === 'as_is' ? 'Потери / мес' : 'Затраты / мес'}
                 </div>
                 <div
-                  className={`text-sm sm:text-base font-semibold ${
+                  className={`fs-h2 font-semibold ${
                     phase === 'as_is' ? 'text-[#B42318]' : 'text-[#047857]'
                   }`}
                 >
@@ -122,7 +122,7 @@ export function ProcessTab({
         </div>
 
         {list.length === 0 ? (
-          <div className="py-8 text-center text-sm text-[#52575C]">
+          <div className="py-8 text-center text-sm text-[#3A4046]">
             Шагов пока нет. Нажмите «Добавить шаг», чтобы построить карту процесса.
           </div>
         ) : (
@@ -152,7 +152,7 @@ export function ProcessTab({
                     <div className="space-y-2.5">
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="flex items-start gap-2 flex-1 min-w-[175px]">
-                          <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-[#181A1D] text-[#C89B3C] text-xs font-semibold tabular-nums shrink-0 mt-0.5">
+                          <span className="inline-flex items-center justify-center min-w-[1.6em] h-[1.6em] px-1 rounded-md bg-[#181A1D] text-[#C89B3C] fs-body font-semibold tabular-nums shrink-0 mt-0.5">
                             {idx + 1}
                           </span>
                           <AutoTextarea
@@ -163,7 +163,7 @@ export function ProcessTab({
                             }
                             aria-label={`Название шага ${idx + 1}`}
                             placeholder="Название шага..."
-                            className="flex-1 min-w-0 w-full bg-transparent border-b border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none text-sm font-medium text-[#16181A] py-0.5"
+                            className="flex-1 min-w-0 w-full bg-transparent border-b border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none fs-h2 font-medium text-[#0F1113] placeholder:text-[#646B73]/85 py-0.5"
                           />
                         </div>
 
@@ -185,7 +185,7 @@ export function ProcessTab({
                             type="button"
                             onClick={() => onDeleteStep(step.id)}
                             title="Удалить шаг"
-                            className="no-print min-w-[36px] min-h-[36px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center p-1 text-[#52575C] hover:text-[#B42318] transition-colors shrink-0"
+                            className="no-print min-w-[36px] min-h-[36px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center p-1 text-[#3A4046] hover:text-[#B42318] transition-colors shrink-0"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -194,7 +194,7 @@ export function ProcessTab({
 
                       {/* Step-level monthly loss/cost strip */}
                       <div className="rounded-md border border-[#E5E2DC] bg-white px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px] tabular-nums">
-                        <span className="text-[#52575C]">
+                        <span className="text-[#3A4046]">
                           {phase === 'as_is' ? 'Потери шага:' : 'Нагрузка шага:'}
                         </span>
                         <span
@@ -203,7 +203,7 @@ export function ProcessTab({
                               ? 'text-[#B42318]'
                               : phase === 'to_be'
                               ? 'text-[#047857]'
-                              : 'text-[#16181A]'
+                              : 'text-[#0F1113]'
                           }`}
                         >
                           {formatSpaceNumber(stepHoursMonth, 1)} ч/мес ·{' '}
@@ -213,7 +213,7 @@ export function ProcessTab({
 
                       <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-2 gap-2 text-xs">
                         <label className="block sm:col-span-1 lg:col-span-2 min-w-0">
-                          <span className="text-[#52575C]">Роль / Исполнитель</span>
+                          <span className="text-[#3A4046] font-medium">Роль / Исполнитель</span>
                           <AutoTextarea
                             fontScale={fontScale}
                             value={step.role}
@@ -221,11 +221,11 @@ export function ProcessTab({
                               onUpdateStep(step.id, { role: e.target.value })
                             }
                             placeholder="Исполнитель..."
-                            className="mt-1 w-full rounded-md border border-[#D5CFC5] bg-white px-2.5 py-1.5 text-xs text-[#16181A] focus:border-[#181A1D] focus:outline-none"
+                            className="mt-1 w-full rounded-md border border-[#D5CFC5] bg-white px-2.5 py-1.5 text-xs text-[#1F2429] placeholder:text-[#646B73]/85 focus:border-[#181A1D] focus:outline-none"
                           />
                         </label>
                         <label className="block min-w-0">
-                          <span className="text-[#52575C]">Время (мин)</span>
+                          <span className="text-[#3A4046] font-medium">Время (мин)</span>
                           <input
                             type="number"
                             min={0}
@@ -237,11 +237,11 @@ export function ProcessTab({
                                 minutes: Number.isFinite(num) && num >= 0 ? num : 0,
                               });
                             }}
-                            className="mt-1 w-full min-h-[38px] sm:min-h-0 rounded-md border border-[#D5CFC5] bg-white px-2.5 py-1.5 text-xs text-[#16181A] tabular-nums"
+                            className="mt-1 w-full min-h-[38px] sm:min-h-0 rounded-md border border-[#D5CFC5] bg-white px-2.5 py-1.5 text-xs text-[#0F1113] font-medium tabular-nums"
                           />
                         </label>
                         <label className="block min-w-0">
-                          <span className="text-[#52575C]">Ручной труд (%)</span>
+                          <span className="text-[#3A4046] font-medium">Ручной труд (%)</span>
                           <input
                             type="number"
                             min={0}
@@ -254,7 +254,7 @@ export function ProcessTab({
                                 : 0;
                               onUpdateStep(step.id, { manualSharePct: clamped });
                             }}
-                            className="mt-1 w-full min-h-[38px] sm:min-h-0 rounded-md border border-[#D5CFC5] bg-white px-2.5 py-1.5 text-xs text-[#16181A] tabular-nums"
+                            className="mt-1 w-full min-h-[38px] sm:min-h-0 rounded-md border border-[#D5CFC5] bg-white px-2.5 py-1.5 text-xs text-[#0F1113] font-medium tabular-nums"
                           />
                         </label>
                       </div>
@@ -267,17 +267,17 @@ export function ProcessTab({
                         onUpdateStep(step.id, { note: e.target.value })
                       }
                       placeholder="Комментарий к шагу..."
-                      className="w-full rounded-md border border-[#EFECE5] bg-white px-2.5 py-1.5 text-xs text-[#52575C] focus:border-[#D5CFC5] focus:outline-none"
+                      className="w-full rounded-md border border-[#EFECE5] bg-white px-2.5 py-1.5 text-xs text-[#1F2429] placeholder:text-[#646B73]/85 focus:border-[#D5CFC5] focus:outline-none"
                     />
                   </div>
 
                   {idx < list.length - 1 && (
                     <>
-                      <div className="flex lg:hidden justify-center py-1.5 text-[#9A6F1D]">
+                      <div className="flex lg:hidden justify-center py-1.5 text-[#855C12]">
                         <ArrowDown className="w-4 h-4" aria-hidden="true" />
                       </div>
                       {!useGridTwoCols && (
-                        <div className="hidden lg:flex items-center justify-center px-1 text-[#9A6F1D] shrink-0">
+                        <div className="hidden lg:flex items-center justify-center px-1 text-[#855C12] shrink-0">
                           <ArrowRight className="w-4 h-4" aria-hidden="true" />
                         </div>
                       )}
@@ -296,10 +296,10 @@ export function ProcessTab({
     <div className="space-y-5 sm:space-y-6">
       <div className="flex flex-col lg:flex-row lg:flex-wrap lg:items-center justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-lg sm:text-xl font-semibold text-[#16181A] tracking-tight">
+          <h1 className="fs-h1 font-semibold text-[#0F1113] tracking-tight">
             03. Карта потерь (As-Is → To-Be)
           </h1>
-          <p className="text-xs text-[#52575C] mt-1">
+          <p className="fs-body text-[#3A4046] mt-1">
             Потери в часах и деньгах на каждом шаге текущего процесса и целевая схема после оптимизации
           </p>
         </div>
@@ -308,36 +308,36 @@ export function ProcessTab({
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
           <div className="bg-white border border-[#E2DDD4] rounded-[10px] px-3.5 sm:px-4 py-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tabular-nums">
             <div>
-              <span className="text-[#52575C]">As-Is: </span>
-              <strong className="text-[#16181A]">
+              <span className="text-[#3A4046]">As-Is: </span>
+              <strong className="text-[#0F1113]">
                 {formatSpaceNumber(metrics.totalAsIsMinutes, 1)} мин
               </strong>
             </div>
-            <ArrowRight className="w-3.5 h-3.5 text-[#9A6F1D]" />
+            <ArrowRight className="w-3.5 h-3.5 text-[#855C12]" />
             <div>
-              <span className="text-[#52575C]">To-Be: </span>
+              <span className="text-[#3A4046]">To-Be: </span>
               <strong className="text-[#047857]">
                 {formatSpaceNumber(metrics.totalToBeMinutes, 1)} мин
               </strong>
             </div>
             <span className="text-[#D5CFC5] hidden sm:inline">|</span>
             <div>
-              <span className="text-[#52575C]">Сокращение: </span>
-              <strong className="text-[#9A6F1D]">
+              <span className="text-[#3A4046]">Сокращение: </span>
+              <strong className="text-[#855C12]">
                 {metrics.processDerivedAutomationPct}%
               </strong>
             </div>
           </div>
 
-          <label className="no-print min-h-[40px] sm:min-h-0 inline-flex items-center gap-2 bg-white border border-[#E2DDD4] rounded-[10px] px-3 py-2 text-xs text-[#16181A] cursor-pointer">
+          <label className="no-print min-h-[40px] sm:min-h-0 inline-flex items-center gap-2 bg-white border border-[#E2DDD4] rounded-[10px] px-3 py-2 text-xs text-[#1F2429] cursor-pointer">
             <input
               type="checkbox"
               checked={syncProcessToRoi}
               onChange={(e) => onToggleSync(e.target.checked)}
               className="accent-[#181A1D] w-4 h-4 sm:w-3.5 sm:h-3.5"
             />
-            <Link2 className="w-3.5 h-3.5 text-[#9A6F1D]" />
-            <span>Автопересчёт экономии по карте</span>
+            <Link2 className="w-3.5 h-3.5 text-[#855C12]" />
+            <span className="font-medium">Автопересчёт экономии по карте</span>
           </label>
         </div>
       </div>

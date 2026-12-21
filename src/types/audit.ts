@@ -1,6 +1,7 @@
 export type CurrencyCode = 'KZT' | 'RUB' | 'USD';
 
-export type FontScaleLevel = '90' | '100' | '115' | '130';
+export type FontScaleStep = -3 | -2 | -1 | 0 | 1 | 2 | 3;
+export type FontScaleLevel = FontScaleStep;
 
 export type AuditTabId =
   | 'home'

@@ -141,10 +141,10 @@ export function RoiTab({
     <div className="space-y-5 sm:space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-lg sm:text-xl font-semibold text-[#16181A] tracking-tight">
+          <h1 className="fs-h1 font-semibold text-[#0F1113] tracking-tight">
             05. Потери и экономия
           </h1>
-          <p className="text-xs text-[#52575C] mt-1 tabular-nums">
+          <p className="text-xs text-[#3A4046] mt-1 tabular-nums">
             Калькулятор текущих потерь, стоимости рутины, экономии и окупаемости улучшений ·{' '}
             {formatRateDisplayNote(currency, exchangeRates)}
           </p>
@@ -153,9 +153,9 @@ export function RoiTab({
         <button
           type="button"
           onClick={onOpenRateModal}
-          className="no-print w-full sm:w-auto min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border border-[#D5CFC5] text-[#16181A] rounded-lg hover:bg-[#FCFBFA]"
+          className="no-print w-full sm:w-auto min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border border-[#D5CFC5] text-[#0F1113] rounded-lg hover:bg-[#FCFBFA]"
         >
-          <SlidersHorizontal className="w-3.5 h-3.5 text-[#9A6F1D]" />
+          <SlidersHorizontal className="w-3.5 h-3.5 text-[#855C12]" />
           <span>Настроить курс валют</span>
         </button>
       </div>
@@ -164,7 +164,7 @@ export function RoiTab({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left: Economic inputs */}
         <div className="lg:col-span-7 bg-white border border-[#E2DDD4] rounded-[10px] p-4 sm:p-5 space-y-5 min-w-0">
-          <h2 className="text-sm font-semibold text-[#9A6F1D] border-b border-[#E5E2DC] pb-2.5">
+          <h2 className="text-sm font-semibold text-[#855C12] border-b border-[#E5E2DC] pb-2.5">
             Параметры рутины и бюджета оптимизации
           </h2>
 
@@ -172,10 +172,10 @@ export function RoiTab({
             {/* Volume */}
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
-                <label htmlFor="roi-volume" className="font-medium text-[#16181A]">
+                <label htmlFor="roi-volume" className="font-medium text-[#0F1113]">
                   Объём операций / мес
                 </label>
-                <span className="font-semibold tabular-nums">
+                <span className="font-semibold text-[#0F1113] tabular-nums">
                   {formatSpaceNumber(roiInputs.volumePerMonth)}
                 </span>
               </div>
@@ -188,7 +188,7 @@ export function RoiTab({
                   const v = parseFloat(e.target.value);
                   onUpdateRoi({ volumePerMonth: Number.isFinite(v) && v >= 0 ? v : 0 });
                 }}
-                className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-sm tabular-nums"
+                className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 fs-body text-[#0F1113] font-medium tabular-nums"
               />
               <input
                 type="range"
@@ -206,10 +206,10 @@ export function RoiTab({
             {/* Minutes */}
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
-                <label htmlFor="roi-minutes" className="font-medium text-[#16181A]">
+                <label htmlFor="roi-minutes" className="font-medium text-[#0F1113]">
                   Минут на 1 операцию (As-Is)
                 </label>
-                <span className="font-semibold tabular-nums">
+                <span className="font-semibold text-[#0F1113] tabular-nums">
                   {formatSpaceNumber(roiInputs.minutesPerOperation, 1)} мин
                 </span>
               </div>
@@ -225,7 +225,7 @@ export function RoiTab({
                     minutesPerOperation: Number.isFinite(v) && v >= 0 ? v : 0,
                   });
                 }}
-                className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-sm tabular-nums"
+                className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 fs-body text-[#0F1113] font-medium tabular-nums"
               />
               <input
                 type="range"
@@ -243,10 +243,10 @@ export function RoiTab({
             {/* Hourly rate */}
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
-                <label htmlFor="roi-rate" className="font-medium text-[#16181A]">
+                <label htmlFor="roi-rate" className="font-medium text-[#0F1113]">
                   Стоимость часа сотрудника ({sym})
                 </label>
-                <span className="font-semibold tabular-nums">
+                <span className="font-semibold text-[#0F1113] tabular-nums">
                   {formatSpaceNumber(hourlyDisplay)} {sym}/ч
                 </span>
               </div>
@@ -256,17 +256,17 @@ export function RoiTab({
                 min={0}
                 value={hourlyDisplay}
                 onChange={(e) => handleMoneyInput('hourlyRateKzt', e.target.value)}
-                className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-sm tabular-nums"
+                className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 fs-body text-[#0F1113] font-medium tabular-nums"
               />
             </div>
 
             {/* Automation % */}
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
-                <label htmlFor="roi-auto" className="font-medium text-[#16181A]">
+                <label htmlFor="roi-auto" className="font-medium text-[#0F1113]">
                   Доля сокращения рутины (%)
                 </label>
-                <span className="font-semibold text-[#9A6F1D] tabular-nums">
+                <span className="font-semibold text-[#855C12] tabular-nums">
                   {roiInputs.automationSharePct}%
                 </span>
               </div>
@@ -283,7 +283,7 @@ export function RoiTab({
                     : 0;
                   onUpdateRoi({ automationSharePct: clamped });
                 }}
-                className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-sm tabular-nums"
+                className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 fs-body text-[#0F1113] font-medium tabular-nums"
               />
               <input
                 type="range"
@@ -301,10 +301,10 @@ export function RoiTab({
             {/* Optimization budget */}
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
-                <label htmlFor="roi-budget" className="font-medium text-[#16181A]">
+                <label htmlFor="roi-budget" className="font-medium text-[#0F1113]">
                   Бюджет внедрения оптимизации ({sym})
                 </label>
-                <span className="font-semibold tabular-nums">
+                <span className="font-semibold text-[#0F1113] tabular-nums">
                   {formatSpaceNumber(budgetDisplay)} {sym}
                 </span>
               </div>
@@ -314,17 +314,17 @@ export function RoiTab({
                 min={0}
                 value={budgetDisplay}
                 onChange={(e) => handleMoneyInput('pilotBudgetKzt', e.target.value)}
-                className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-sm tabular-nums"
+                className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 fs-body text-[#0F1113] font-medium tabular-nums"
               />
             </div>
 
             {/* Support cost */}
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
-                <label htmlFor="roi-support" className="font-medium text-[#16181A]">
+                <label htmlFor="roi-support" className="font-medium text-[#0F1113]">
                   Поддержка сервисов и лицензий ({sym}/мес)
                 </label>
-                <span className="font-semibold tabular-nums">
+                <span className="font-semibold text-[#0F1113] tabular-nums">
                   {formatSpaceNumber(supportDisplay)} {sym}
                 </span>
               </div>
@@ -336,7 +336,7 @@ export function RoiTab({
                 onChange={(e) =>
                   handleMoneyInput('monthlySupportCostKzt', e.target.value)
                 }
-                className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-sm tabular-nums"
+                className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 fs-body text-[#0F1113] font-medium tabular-nums"
               />
             </div>
           </div>
@@ -345,45 +345,45 @@ export function RoiTab({
         {/* Right: Live Financial Breakdown */}
         <div className="lg:col-span-5 bg-white border border-[#E2DDD4] rounded-[10px] p-4 sm:p-5 space-y-4 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E2DC] pb-2.5">
-            <h2 className="text-sm font-semibold text-[#16181A]">
+            <h2 className="text-sm font-semibold text-[#0F1113]">
               Итоги расчёта потерь и экономии
             </h2>
             <StatusPill status={metrics.status} label={metrics.statusLabel} compact />
           </div>
 
-          <div className="space-y-2.5 text-sm">
+          <div className="space-y-2.5 fs-body">
             <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-              <span className="text-[#52575C]">Текущие потери в часах:</span>
-              <span className="font-medium tabular-nums">
+              <span className="text-[#3A4046]">Текущие потери в часах:</span>
+              <span className="font-semibold text-[#0F1113] tabular-nums">
                 {formatSpaceNumber(metrics.currentHoursPerMonth, 1)} ч/мес
               </span>
             </div>
             <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-              <span className="text-[#52575C]">Стоимость рутины (потери):</span>
-              <span className="font-medium text-[#B42318] tabular-nums">
+              <span className="text-[#3A4046]">Стоимость рутины (потери):</span>
+              <span className="font-semibold text-[#B42318] tabular-nums">
                 {formatMoneyFromKzt(metrics.currentCostPerMonthKzt, currency, customRates)}
               </span>
             </div>
             <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 pt-2 border-t border-[#EFECE5]">
-              <span className="text-[#52575C]">Потенциал высвобождения:</span>
-              <span className="font-semibold text-[#16181A] tabular-nums">
+              <span className="text-[#3A4046]">Потенциал высвобождения:</span>
+              <span className="font-semibold text-[#0F1113] tabular-nums">
                 {formatSpaceNumber(metrics.savedHoursPerMonth, 1)} ч/мес
               </span>
             </div>
             <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-              <span className="text-[#52575C]">Валовая экономия / мес:</span>
-              <span className="font-medium tabular-nums">
+              <span className="text-[#3A4046]">Валовая экономия / мес:</span>
+              <span className="font-semibold text-[#0F1113] tabular-nums">
                 {formatMoneyFromKzt(metrics.grossSavingsPerMonthKzt, currency, customRates)}
               </span>
             </div>
             <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-              <span className="text-[#52575C]">Минус поддержка / мес:</span>
-              <span className="font-medium text-[#52575C] tabular-nums">
+              <span className="text-[#3A4046]">Минус поддержка / мес:</span>
+              <span className="font-medium text-[#1F2429] tabular-nums">
                 −{formatMoneyFromKzt(roiInputs.monthlySupportCostKzt, currency, customRates)}
               </span>
             </div>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 pt-2 border-t border-[#E5E2DC] text-base">
-              <span className="font-semibold text-[#16181A]">Чистая экономия / мес:</span>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 pt-2 border-t border-[#E5E2DC] fs-h2">
+              <span className="font-semibold text-[#0F1113]">Чистая экономия / мес:</span>
               <span
                 className={`font-semibold tabular-nums ${
                   metrics.netEffectPerMonthKzt > 0
@@ -395,24 +395,24 @@ export function RoiTab({
               </span>
             </div>
             <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-              <span className="text-[#52575C]">Годовой чистый эффект (до затрат на запуск):</span>
-              <span className="font-medium tabular-nums">
+              <span className="text-[#3A4046]">Годовой чистый эффект (до затрат на запуск):</span>
+              <span className="font-semibold text-[#0F1113] tabular-nums">
                 {formatMoneyFromKzt(metrics.annualNetEffectKzt, currency, customRates)}
               </span>
             </div>
             <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-              <span className="text-[#52575C]">Окупаемость улучшений:</span>
+              <span className="text-[#3A4046]">Окупаемость улучшений:</span>
               <span
                 className={`font-semibold tabular-nums ${
-                  metrics.paybackMonths === null ? 'text-[#B42318]' : 'text-[#16181A]'
+                  metrics.paybackMonths === null ? 'text-[#B42318]' : 'text-[#0F1113]'
                 }`}
               >
                 {formatPayback(metrics.paybackMonths)}
               </span>
             </div>
             <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-              <span className="text-[#52575C]">ROI за 12 месяцев:</span>
-              <span className="font-semibold tabular-nums">
+              <span className="text-[#3A4046]">ROI за 12 месяцев:</span>
+              <span className="font-semibold text-[#0F1113] tabular-nums">
                 {formatRoiPct(metrics.roi12MonthsPct)}
               </span>
             </div>
@@ -424,17 +424,17 @@ export function RoiTab({
       <div className="bg-white border border-[#E2DDD4] rounded-[10px] p-4 sm:p-5 space-y-4 print-break-inside-avoid">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E2DC] pb-3">
           <div className="min-w-0">
-            <h2 className="text-base font-semibold text-[#16181A]">
+            <h2 className="fs-h2 font-semibold text-[#0F1113]">
               Индекс готовности процесса к автоматизации (0–100)
             </h2>
-            <p className="text-xs text-[#52575C] mt-0.5 tabular-nums">
+            <p className="text-xs text-[#3A4046] mt-0.5 tabular-nums">
               Формула: round((Объём×25 + Неструкт×20 + Данные×20 + Интеграции×15 + Безопасность×20) / 5)
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-2xl font-semibold tabular-nums text-[#16181A]">
+            <span className="fs-kpi font-semibold tabular-nums text-[#0F1113] leading-tight">
               {metrics.readinessIndex}
-              <span className="text-sm font-normal text-[#52575C]"> / 100</span>
+              <span className="fs-h2 font-normal text-[#3A4046]"> / 100</span>
             </span>
             <StatusPill status={metrics.status} label={metrics.statusLabel} compact />
           </div>
@@ -449,10 +449,10 @@ export function RoiTab({
                 className="rounded-lg border border-[#EFECE5] bg-[#FCFBFA] p-3.5 space-y-2"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
-                  <span className="font-semibold text-[#16181A]">
+                  <span className="font-semibold text-[#0F1113]">
                     {crit.title}
                   </span>
-                  <span className="text-[#9A6F1D] font-semibold tabular-nums shrink-0">
+                  <span className="text-[#855C12] font-semibold tabular-nums shrink-0">
                     {val} / 5 (вес {crit.weightPct}%)
                   </span>
                 </div>
@@ -467,7 +467,7 @@ export function RoiTab({
                   }
                   className="w-full ibs-slider no-print"
                 />
-                <div className="text-xs text-[#52575C]">{crit.levels[val]}</div>
+                <div className="text-xs text-[#1F2429]">{crit.levels[val]}</div>
               </div>
             );
           })}
@@ -477,10 +477,10 @@ export function RoiTab({
       {/* Sensitivity Scenarios Table */}
       <div className="bg-white border border-[#E2DDD4] rounded-[10px] p-4 sm:p-5 space-y-3 print-break-inside-avoid">
         <div>
-          <h2 className="text-base font-semibold text-[#16181A]">
+          <h2 className="fs-h2 font-semibold text-[#0F1113]">
             Три сценария оптимизации (консервативный / базовый / оптимистичный)
           </h2>
-          <p className="text-xs text-[#52575C] mt-0.5">
+          <p className="text-xs text-[#3A4046] mt-0.5">
             Проверка устойчивости экономии при изменении доли сокращения рутины (−15 п.п. / +12 п.п.)
           </p>
         </div>
@@ -488,7 +488,7 @@ export function RoiTab({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[620px] text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-[#E5E2DC] text-[#52575C]">
+              <tr className="border-b border-[#E5E2DC] text-[#3A4046]">
                 <th className="py-2 pr-4 font-medium">Сценарий</th>
                 <th className="py-2 pr-4 font-medium text-right">Автоматизация</th>
                 <th className="py-2 pr-4 font-medium text-right">Экономия часов/мес</th>
@@ -497,7 +497,7 @@ export function RoiTab({
                 <th className="py-2 font-medium text-right">ROI 12 мес</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EFECE5] tabular-nums">
+            <tbody className="divide-y divide-[#EFECE5] text-[#1F2429] tabular-nums">
               {[
                 metrics.scenarios.pessimistic,
                 metrics.scenarios.base,
@@ -509,7 +509,7 @@ export function RoiTab({
                     sc.label === 'Базовый' ? 'bg-[#F6F4EF] font-medium' : ''
                   }
                 >
-                  <td className="py-2.5 pr-4 text-[#16181A]">{sc.label}</td>
+                  <td className="py-2.5 pr-4 font-medium text-[#0F1113]">{sc.label}</td>
                   <td className="py-2.5 pr-4 text-right">{sc.automationPct}%</td>
                   <td className="py-2.5 pr-4 text-right">
                     {formatSpaceNumber(sc.savedHoursPerMonth, 1)} ч

@@ -69,10 +69,10 @@ export function BriefTab({
     <div className="space-y-5 sm:space-y-6">
       <div className="flex flex-col lg:flex-row lg:flex-wrap lg:items-center justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-lg sm:text-xl font-semibold text-[#16181A] tracking-tight">
+          <h1 className="fs-h1 font-semibold text-[#0F1113] tracking-tight">
             02. Диагностика процесса
           </h1>
-          <p className="text-xs text-[#52575C] mt-1">
+          <p className="text-xs text-[#3A4046] mt-1">
             Анкета о рутинных операциях, узких местах, ошибках, системах и данных (сохраняется локально)
           </p>
         </div>
@@ -84,26 +84,26 @@ export function BriefTab({
               type="button"
               onClick={onFillDemo}
               title="Заполнить поля диагностики реалистичным примером для выбранной отрасли"
-              className="flex-1 sm:flex-initial min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium bg-white border border-[#D5CFC5] text-[#16181A] rounded-lg hover:bg-[#FCFBFA] transition-colors whitespace-nowrap"
+              className="flex-1 sm:flex-initial min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium bg-white border border-[#D5CFC5] text-[#0F1113] rounded-lg hover:bg-[#FCFBFA] transition-colors whitespace-nowrap"
             >
-              <ClipboardCheck className="w-3.5 h-3.5 text-[#9A6F1D] shrink-0" />
+              <ClipboardCheck className="w-3.5 h-3.5 text-[#855C12] shrink-0" />
               <span>Подставить пример</span>
             </button>
             <button
               type="button"
               onClick={onClearBrief}
               title="Очистить все введённые ответы и вернуть подсказки"
-              className="flex-1 sm:flex-initial min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium bg-white border border-[#D5CFC5] text-[#16181A] rounded-lg hover:bg-[#FCFBFA] transition-colors whitespace-nowrap"
+              className="flex-1 sm:flex-initial min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium bg-white border border-[#D5CFC5] text-[#0F1113] rounded-lg hover:bg-[#FCFBFA] transition-colors whitespace-nowrap"
             >
-              <Eraser className="w-3.5 h-3.5 text-[#52575C] shrink-0" />
+              <Eraser className="w-3.5 h-3.5 text-[#3A4046] shrink-0" />
               <span>Очистить поля</span>
             </button>
           </div>
 
           <div className="bg-white border border-[#E2DDD4] rounded-[10px] px-4 py-2.5 sm:min-w-[230px]">
             <div className="flex items-center justify-between gap-3 text-xs mb-1.5 tabular-nums">
-              <span className="text-[#52575C]">Заполненность диагностики</span>
-              <span className="font-semibold text-[#16181A]">
+              <span className="text-[#3A4046]">Заполненность диагностики</span>
+              <span className="font-semibold text-[#0F1113]">
                 {filledCount} / {totalCount} ({completionPct}%)
               </span>
             </div>
@@ -119,41 +119,41 @@ export function BriefTab({
 
       {/* Case metadata card */}
       <div className="bg-white border border-[#E2DDD4] rounded-[10px] p-4 sm:p-5">
-        <h2 className="text-sm font-semibold text-[#9A6F1D] mb-3">
+        <h2 className="text-sm font-semibold text-[#855C12] mb-3">
           Профиль диагностируемого процесса
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
           <label className="block min-w-0">
-            <span className="block text-xs font-medium text-[#52575C] mb-1">
+            <span className="block text-xs font-medium text-[#1F2429] mb-1">
               Компания / Подразделение
             </span>
             <AutoTextarea
               value={audit.clientCompany}
               placeholder={metaPlaceholders.clientCompany}
               onChange={(e) => onUpdateMeta('clientCompany', e.target.value)}
-              className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-base sm:text-sm text-[#16181A] placeholder:text-[#52575C]/55 placeholder:italic placeholder:font-normal focus:outline-none focus:border-[#181A1D]"
+              className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 fs-body text-[#1F2429] placeholder:text-[#646B73]/85 placeholder:italic placeholder:font-normal focus:outline-none focus:border-[#181A1D]"
             />
           </label>
           <label className="block min-w-0">
-            <span className="block text-xs font-medium text-[#52575C] mb-1">
+            <span className="block text-xs font-medium text-[#1F2429] mb-1">
               Название рутинного процесса
             </span>
             <AutoTextarea
               value={audit.caseTitle}
               placeholder={metaPlaceholders.caseTitle}
               onChange={(e) => onUpdateMeta('caseTitle', e.target.value)}
-              className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-base sm:text-sm text-[#16181A] placeholder:text-[#52575C]/55 placeholder:italic placeholder:font-normal focus:outline-none focus:border-[#181A1D]"
+              className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 fs-body text-[#1F2429] placeholder:text-[#646B73]/85 placeholder:italic placeholder:font-normal focus:outline-none focus:border-[#181A1D]"
             />
           </label>
           <label className="block min-w-0">
-            <span className="block text-xs font-medium text-[#52575C] mb-1">
+            <span className="block text-xs font-medium text-[#1F2429] mb-1">
               Дата диагностики
             </span>
             <input
               type="date"
               value={audit.auditDate}
               onChange={(e) => onUpdateMeta('auditDate', e.target.value)}
-              className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-base sm:text-sm text-[#16181A] tabular-nums focus:outline-none focus:border-[#181A1D]"
+              className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 fs-body text-[#1F2429] tabular-nums focus:outline-none focus:border-[#181A1D]"
             />
           </label>
         </div>
@@ -161,14 +161,14 @@ export function BriefTab({
         {audit.industryKey === 'custom' && (
           <div className="mt-4 pt-4 border-t border-[#E5E2DC]">
             <label className="block max-w-md min-w-0">
-              <span className="block text-xs font-medium text-[#52575C] mb-1">
+              <span className="block text-xs font-medium text-[#1F2429] mb-1">
                 Название вашей отрасли
               </span>
               <AutoTextarea
                 value={audit.customIndustryName}
                 onChange={(e) => onUpdateMeta('customIndustryName', e.target.value)}
                 placeholder={metaPlaceholders.customIndustryName}
-                className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-base sm:text-sm text-[#16181A] placeholder:text-[#52575C]/55 placeholder:italic placeholder:font-normal focus:outline-none focus:border-[#181A1D]"
+                className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 fs-body text-[#1F2429] placeholder:text-[#646B73]/85 placeholder:italic placeholder:font-normal focus:outline-none focus:border-[#181A1D]"
               />
             </label>
           </div>
@@ -185,7 +185,7 @@ export function BriefTab({
             className={`min-h-[38px] sm:min-h-0 px-3 py-1.5 text-xs font-medium rounded-md transition-colors text-left leading-snug ${
               activeBlock === block
                 ? 'bg-[#181A1D] text-white'
-                : 'text-[#52575C] hover:text-[#16181A]'
+                : 'text-[#3A4046] hover:text-[#0F1113]'
             }`}
           >
             {block}
@@ -207,8 +207,8 @@ export function BriefTab({
               className="bg-white border border-[#E2DDD4] rounded-[10px] p-4 sm:p-5 space-y-4 print-break-inside-avoid"
             >
               <div className="flex items-center justify-between border-b border-[#E5E2DC] pb-3">
-                <h2 className="text-sm font-semibold text-[#9A6F1D]">{blockName}</h2>
-                <span className="text-xs text-[#52575C] tabular-nums">
+                <h2 className="text-sm font-semibold text-[#855C12]">{blockName}</h2>
+                <span className="text-xs text-[#3A4046] tabular-nums">
                   Вопросов: {questions.length}
                 </span>
               </div>
@@ -226,9 +226,9 @@ export function BriefTab({
                       <div className="flex items-start justify-between gap-2 mb-2">
                         <label
                           htmlFor={`brief-${q.id}`}
-                          className="text-sm font-medium text-[#16181A]"
+                          className="text-sm font-medium text-[#0F1113]"
                         >
-                          <span className="text-[#9A6F1D] tabular-nums mr-1.5">
+                          <span className="text-[#855C12] font-semibold tabular-nums mr-1.5">
                             {idx + 1}.
                           </span>
                           {q.label}
@@ -238,7 +238,7 @@ export function BriefTab({
                             type="button"
                             onClick={() => onDeleteQuestion(q.id)}
                             title="Удалить дополнительный вопрос"
-                            className="no-print min-w-[36px] min-h-[36px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center p-1 text-[#52575C] hover:text-[#B42318] transition-colors shrink-0"
+                            className="no-print min-w-[36px] min-h-[36px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center p-1 text-[#3A4046] hover:text-[#B42318] transition-colors shrink-0"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -251,7 +251,7 @@ export function BriefTab({
                           value={typeof q.value === 'string' ? q.value : ''}
                           placeholder={q.placeholder ?? 'Введите ответ...'}
                           onChange={(e) => onUpdateQuestion(q.id, e.target.value)}
-                          className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-base sm:text-sm text-[#16181A] placeholder:text-[#52575C]/55 placeholder:italic placeholder:font-normal focus:outline-none focus:border-[#181A1D]"
+                          className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 fs-body text-[#1F2429] placeholder:text-[#646B73]/85 placeholder:italic placeholder:font-normal focus:outline-none focus:border-[#181A1D]"
                         />
                       )}
 
@@ -268,7 +268,7 @@ export function BriefTab({
                               onUpdateQuestion(q.id, val);
                             }
                           }}
-                          className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-base sm:text-sm text-[#16181A] placeholder:text-[#52575C]/55 placeholder:italic placeholder:font-normal tabular-nums focus:outline-none focus:border-[#181A1D]"
+                          className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 fs-body text-[#1F2429] placeholder:text-[#646B73]/85 placeholder:italic placeholder:font-normal tabular-nums focus:outline-none focus:border-[#181A1D]"
                         />
                       )}
 
@@ -279,7 +279,7 @@ export function BriefTab({
                           value={typeof q.value === 'string' ? q.value : ''}
                           placeholder={q.placeholder ?? 'Опишите детали...'}
                           onChange={(e) => onUpdateQuestion(q.id, e.target.value)}
-                          className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-base sm:text-sm text-[#16181A] placeholder:text-[#52575C]/55 placeholder:italic placeholder:font-normal focus:outline-none focus:border-[#181A1D]"
+                          className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 fs-body text-[#1F2429] placeholder:text-[#646B73]/85 placeholder:italic placeholder:font-normal focus:outline-none focus:border-[#181A1D]"
                         />
                       )}
 
@@ -288,13 +288,13 @@ export function BriefTab({
                           id={`brief-${q.id}`}
                           value={typeof q.value === 'string' ? q.value : ''}
                           onChange={(e) => onUpdateQuestion(q.id, e.target.value)}
-                          className={`w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-base sm:text-sm focus:outline-none focus:border-[#181A1D] ${
-                            q.value ? 'text-[#16181A]' : 'text-[#52575C]/75'
+                          className={`w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 fs-body focus:outline-none focus:border-[#181A1D] ${
+                            q.value ? 'text-[#1F2429]' : 'text-[#646B73]'
                           }`}
                         >
                           <option value="">Выберите вариант...</option>
                           {(q.options ?? []).map((opt) => (
-                            <option key={opt} value={opt} className="text-[#16181A]">
+                            <option key={opt} value={opt} className="text-[#1F2429]">
                               {opt}
                             </option>
                           ))}
@@ -311,8 +311,8 @@ export function BriefTab({
                                 key={opt}
                                 className={`min-h-[44px] sm:min-h-0 flex items-center gap-2.5 rounded-lg border px-3 py-2 text-xs cursor-pointer transition-colors ${
                                   checked
-                                    ? 'border-[#181A1D] bg-[#F6F4EF] text-[#16181A] font-medium'
-                                    : 'border-[#E2DDD4] bg-[#FCFBFA] text-[#52575C] hover:border-[#D5CFC5]'
+                                    ? 'border-[#181A1D] bg-[#F6F4EF] text-[#0F1113] font-medium'
+                                    : 'border-[#E2DDD4] bg-[#FCFBFA] text-[#1F2429] hover:border-[#D5CFC5]'
                                 }`}
                               >
                                 <input
@@ -342,13 +342,13 @@ export function BriefTab({
         className="no-print bg-white border border-[#E2DDD4] rounded-[10px] p-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-end gap-3"
       >
         <label className="block min-w-0 w-full sm:w-auto sm:min-w-[200px]">
-          <span className="block text-xs font-medium text-[#52575C] mb-1">
+          <span className="block text-xs font-medium text-[#1F2429] mb-1">
             Раздел диагностики
           </span>
           <select
             value={newQuestionBlock}
             onChange={(e) => setNewQuestionBlock(e.target.value as BriefBlock)}
-            className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-base sm:text-xs text-[#16181A]"
+            className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 fs-body text-[#1F2429]"
           >
             {BLOCKS.map((b) => (
               <option key={b} value={b}>
@@ -358,7 +358,7 @@ export function BriefTab({
           </select>
         </label>
         <label className="block flex-1 min-w-0 sm:min-w-[240px]">
-          <span className="block text-xs font-medium text-[#52575C] mb-1">
+          <span className="block text-xs font-medium text-[#1F2429] mb-1">
             Добавить свой вопрос в диагностику
           </span>
           <AutoTextarea
@@ -374,7 +374,7 @@ export function BriefTab({
               }
             }}
             placeholder="Например: Есть ли сезонность нагрузки по месяцам?"
-            className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-base sm:text-xs text-[#16181A] placeholder:text-[#52575C]/55 placeholder:italic placeholder:font-normal focus:outline-none focus:border-[#181A1D]"
+            className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 fs-body text-[#1F2429] placeholder:text-[#646B73]/85 placeholder:italic placeholder:font-normal focus:outline-none focus:border-[#181A1D]"
           />
         </label>
         <button

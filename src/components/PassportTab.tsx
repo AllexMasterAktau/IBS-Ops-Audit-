@@ -170,16 +170,16 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
     <div className="space-y-5 sm:space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-lg sm:text-xl font-semibold text-[#16181A] tracking-tight">
+          <h1 className="fs-h1 font-semibold text-[#0F1113] tracking-tight">
             04. План оптимизации
           </h1>
-          <p className="text-xs text-[#52575C] mt-1">
+          <p className="text-xs text-[#3A4046] mt-1">
             Рекомендации по трём уровням: регламент, простая автоматизация и точечный ИИ (только где оправдано)
           </p>
         </div>
-        <div className="text-xs text-[#52575C] bg-white border border-[#E2DDD4] rounded-[10px] px-3.5 py-2 tabular-nums">
+        <div className="text-xs text-[#3A4046] bg-white border border-[#E2DDD4] rounded-[10px] px-3.5 py-2 tabular-nums">
           Готовность интеграций:{' '}
-          <strong className="text-[#16181A]">
+          <strong className="text-[#0F1113]">
             {readyIntegrationsCount} / {passport.integrations.length}
           </strong>
         </div>
@@ -192,14 +192,16 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
           return (
             <section
               key={tier.id}
-              className={`bg-white border rounded-[10px] p-4 sm:p-5 space-y-3.5 print-break-inside-avoid ${
-                tier.recommended ? 'border-[#E2DDD4]' : 'border-[#E2DDD4] opacity-90'
+              className={`border rounded-[10px] p-4 sm:p-5 space-y-3.5 print-break-inside-avoid ${
+                tier.recommended
+                  ? 'bg-white border-[#E2DDD4]'
+                  : 'bg-[#FCFBFA] border-[#D5CFC5]'
               }`}
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-[#E5E2DC] pb-3">
                 <div className="flex items-center gap-2 min-w-0">
-                  <TierIcon className="w-4 h-4 text-[#9A6F1D] shrink-0" />
-                  <span className="text-xs font-semibold text-[#9A6F1D]">
+                  <TierIcon className="w-4 h-4 text-[#855C12] shrink-0" />
+                  <span className="text-xs font-semibold text-[#855C12]">
                     {tier.tierLabel}
                   </span>
                 </div>
@@ -217,7 +219,7 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
                     className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
                       tier.recommended
                         ? 'bg-[#047857]/10 text-[#047857] border-[#047857]/30'
-                        : 'bg-[#E5E2DC] text-[#52575C] border-[#D5CFC5]'
+                        : 'bg-[#E5E2DC] text-[#3A4046] border-[#D5CFC5]'
                     }`}
                   >
                     {tier.recommended ? 'Включено в план' : 'Не требуется / Отложено'}
@@ -227,64 +229,64 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
                 <label className="block lg:col-span-2 min-w-0">
-                  <span className="block text-xs font-medium text-[#52575C] mb-1">
+                  <span className="block text-xs font-medium text-[#3A4046] mb-1">
                     Мера / инициатива
                   </span>
                   <AutoTextarea
                     value={tier.title}
                     onChange={(e) => updateTier(tier.id, { title: e.target.value })}
-                    className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-sm font-medium text-[#16181A] focus:outline-none focus:border-[#181A1D]"
+                    className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-sm font-medium text-[#0F1113] focus:outline-none focus:border-[#181A1D]"
                   />
                 </label>
 
                 <label className="block min-w-0">
-                  <span className="block text-xs font-medium text-[#52575C] mb-1">
+                  <span className="block text-xs font-medium text-[#3A4046] mb-1">
                     Цель
                   </span>
                   <AutoTextarea
                     minRows={2}
                     value={tier.goal}
                     onChange={(e) => updateTier(tier.id, { goal: e.target.value })}
-                    className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-xs text-[#16181A] focus:outline-none focus:border-[#181A1D]"
+                    className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-xs text-[#1F2429] focus:outline-none focus:border-[#181A1D]"
                   />
                 </label>
 
                 <label className="block min-w-0">
-                  <span className="block text-xs font-medium text-[#52575C] mb-1">
+                  <span className="block text-xs font-medium text-[#3A4046] mb-1">
                     Границы применения
                   </span>
                   <AutoTextarea
                     minRows={2}
                     value={tier.scope}
                     onChange={(e) => updateTier(tier.id, { scope: e.target.value })}
-                    className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-xs text-[#16181A] focus:outline-none focus:border-[#181A1D]"
+                    className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-xs text-[#1F2429] focus:outline-none focus:border-[#181A1D]"
                   />
                 </label>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <label className="block min-w-0">
-                  <span className="block text-xs font-medium text-[#52575C] mb-1">
+                  <span className="block text-xs font-medium text-[#3A4046] mb-1">
                     Ответственный
                   </span>
                   <AutoTextarea
                     value={tier.owner}
                     onChange={(e) => updateTier(tier.id, { owner: e.target.value })}
-                    className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-xs text-[#16181A] focus:outline-none focus:border-[#181A1D]"
+                    className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-xs text-[#1F2429] focus:outline-none focus:border-[#181A1D]"
                   />
                 </label>
                 <label className="block min-w-0">
-                  <span className="block text-xs font-medium text-[#52575C] mb-1">
+                  <span className="block text-xs font-medium text-[#3A4046] mb-1">
                     Ориентир по сроку
                   </span>
                   <AutoTextarea
                     value={tier.timeline}
                     onChange={(e) => updateTier(tier.id, { timeline: e.target.value })}
-                    className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-xs text-[#16181A] tabular-nums focus:outline-none focus:border-[#181A1D]"
+                    className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-xs text-[#0F1113] tabular-nums focus:outline-none focus:border-[#181A1D]"
                   />
                 </label>
                 <label className="block min-w-0">
-                  <span className="block text-xs font-medium text-[#52575C] mb-1">
+                  <span className="block text-xs font-medium text-[#3A4046] mb-1">
                     Ожидаемый эффект
                   </span>
                   <AutoTextarea
@@ -292,7 +294,7 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
                     onChange={(e) =>
                       updateTier(tier.id, { expectedEffect: e.target.value })
                     }
-                    className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-xs font-medium text-[#047857] focus:outline-none focus:border-[#181A1D]"
+                    className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-xs font-semibold text-[#047857] focus:outline-none focus:border-[#181A1D]"
                   />
                 </label>
               </div>
@@ -304,25 +306,25 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
       {/* Name & Goal of Target Solution */}
       <div className="bg-white border border-[#E2DDD4] rounded-[10px] p-4 sm:p-5 space-y-4">
         <label className="block min-w-0">
-          <span className="block text-xs font-semibold text-[#9A6F1D] mb-1.5">
+          <span className="block text-xs font-semibold text-[#855C12] mb-1.5">
             Целевое решение оптимизации (итоговый контур)
           </span>
           <AutoTextarea
             value={passport.pilotName}
             onChange={(e) => updateField('pilotName', e.target.value)}
-            className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-sm font-medium text-[#16181A] focus:outline-none focus:border-[#181A1D]"
+            className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-sm font-medium text-[#0F1113] focus:outline-none focus:border-[#181A1D]"
           />
         </label>
 
         <label className="block min-w-0">
-          <span className="block text-xs font-semibold text-[#9A6F1D] mb-1.5">
+          <span className="block text-xs font-semibold text-[#855C12] mb-1.5">
             Ключевая цель оптимизации процесса
           </span>
           <AutoTextarea
             minRows={2}
             value={passport.goal}
             onChange={(e) => updateField('goal', e.target.value)}
-            className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-sm text-[#16181A] focus:outline-none focus:border-[#181A1D]"
+            className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-sm text-[#1F2429] focus:outline-none focus:border-[#181A1D]"
           />
         </label>
       </div>
@@ -336,7 +338,7 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
               <Check className="w-4 h-4 shrink-0" />
               <span>Что автоматизируется (In Scope)</span>
             </h2>
-            <span className="text-xs text-[#52575C] tabular-nums">
+            <span className="text-xs text-[#3A4046] tabular-nums">
               {passport.inScope.length}
             </span>
           </div>
@@ -345,13 +347,13 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
             {passport.inScope.map((item, idx) => (
               <li
                 key={idx}
-                className="flex items-start justify-between gap-2 text-xs text-[#16181A] bg-[#FCFBFA] border border-[#EFECE5] rounded-md px-3 py-2"
+                className="flex items-start justify-between gap-2 text-xs text-[#1F2429] bg-[#FCFBFA] border border-[#EFECE5] rounded-md px-3 py-2"
               >
                 <span className="leading-relaxed">{item}</span>
                 <button
                   type="button"
                   onClick={() => removeListItem('inScope', idx)}
-                  className="no-print min-w-[34px] min-h-[34px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center text-[#52575C] hover:text-[#B42318] shrink-0"
+                  className="no-print min-w-[34px] min-h-[34px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center text-[#3A4046] hover:text-[#B42318] shrink-0"
                   title="Удалить пункт"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -372,7 +374,7 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
                 }
               }}
               placeholder="Добавить операцию в контур оптимизации..."
-              className="flex-1 min-w-0 sm:min-w-[180px] min-h-[40px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-xs"
+              className="flex-1 min-w-0 sm:min-w-[180px] min-h-[40px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-xs text-[#1F2429] placeholder:text-[#646B73]/85"
             />
             <button
               type="button"
@@ -393,7 +395,7 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
               <X className="w-4 h-4 shrink-0" />
               <span>Что остаётся под контролем людей (Out of Scope)</span>
             </h2>
-            <span className="text-xs text-[#52575C] tabular-nums">
+            <span className="text-xs text-[#3A4046] tabular-nums">
               {passport.outOfScope.length}
             </span>
           </div>
@@ -402,13 +404,13 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
             {passport.outOfScope.map((item, idx) => (
               <li
                 key={idx}
-                className="flex items-start justify-between gap-2 text-xs text-[#16181A] bg-[#FCFBFA] border border-[#EFECE5] rounded-md px-3 py-2"
+                className="flex items-start justify-between gap-2 text-xs text-[#1F2429] bg-[#FCFBFA] border border-[#EFECE5] rounded-md px-3 py-2"
               >
                 <span className="leading-relaxed">{item}</span>
                 <button
                   type="button"
                   onClick={() => removeListItem('outOfScope', idx)}
-                  className="no-print min-w-[34px] min-h-[34px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center text-[#52575C] hover:text-[#B42318] shrink-0"
+                  className="no-print min-w-[34px] min-h-[34px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center text-[#3A4046] hover:text-[#B42318] shrink-0"
                   title="Удалить ограничение"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -429,7 +431,7 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
                 }
               }}
               placeholder="Добавить ограничение контура..."
-              className="flex-1 min-w-0 sm:min-w-[180px] min-h-[40px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-xs"
+              className="flex-1 min-w-0 sm:min-w-[180px] min-h-[40px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-xs text-[#1F2429] placeholder:text-[#646B73]/85"
             />
             <button
               type="button"
@@ -447,20 +449,20 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
       {/* Input formats, Output format, Human-in-the-loop */}
       <div className="bg-white border border-[#E2DDD4] rounded-[10px] p-4 sm:p-5 space-y-4">
         <div>
-          <span className="block text-xs font-semibold text-[#9A6F1D] mb-2">
+          <span className="block text-xs font-semibold text-[#855C12] mb-2">
             Входные данные и поддерживаемые форматы
           </span>
           <div className="flex flex-wrap gap-2 mb-2.5">
             {passport.inputFormats.map((fmt, idx) => (
               <span
                 key={idx}
-                className="inline-flex items-center gap-1.5 max-w-full rounded-md border border-[#D5CFC5] bg-[#F6F4EF] px-2.5 py-1 text-xs text-[#16181A]"
+                className="inline-flex items-center gap-1.5 max-w-full rounded-md border border-[#D5CFC5] bg-[#F6F4EF] px-2.5 py-1 text-xs text-[#1F2429]"
               >
                 <span className="break-words whitespace-normal">{fmt}</span>
                 <button
                   type="button"
                   onClick={() => removeListItem('inputFormats', idx)}
-                  className="no-print text-[#52575C] hover:text-[#B42318] shrink-0"
+                  className="no-print text-[#3A4046] hover:text-[#B42318] shrink-0"
                   aria-label={`Удалить формат ${fmt}`}
                 >
                   <X className="w-3 h-3" />
@@ -474,7 +476,7 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
               value={newInputFormat}
               onChange={(e) => setNewInputFormat(e.target.value)}
               placeholder="Добавить формат (например: Голосовые OGG)..."
-              className="flex-1 min-w-0 sm:min-w-[180px] min-h-[40px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-xs"
+              className="flex-1 min-w-0 sm:min-w-[180px] min-h-[40px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-xs text-[#1F2429] placeholder:text-[#646B73]/85"
             />
             <button
               type="button"
@@ -483,7 +485,7 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
                   setNewInputFormat('')
                 )
               }
-              className="w-full sm:w-auto min-h-[42px] sm:min-h-0 px-3 py-1.5 bg-white border border-[#D5CFC5] text-xs font-medium text-[#16181A] rounded-lg hover:bg-[#F6F4EF] whitespace-nowrap"
+              className="w-full sm:w-auto min-h-[42px] sm:min-h-0 px-3 py-1.5 bg-white border border-[#D5CFC5] text-xs font-medium text-[#0F1113] rounded-lg hover:bg-[#F6F4EF] whitespace-nowrap"
             >
               + Формат
             </button>
@@ -492,25 +494,25 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2 border-t border-[#E5E2DC]">
           <label className="block min-w-0">
-            <span className="block text-xs font-semibold text-[#9A6F1D] mb-1.5">
+            <span className="block text-xs font-semibold text-[#855C12] mb-1.5">
               Ожидаемый результат на выходе
             </span>
             <AutoTextarea
               minRows={2}
               value={passport.outputFormat}
               onChange={(e) => updateField('outputFormat', e.target.value)}
-              className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-xs text-[#16181A] focus:outline-none focus:border-[#181A1D]"
+              className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-xs text-[#1F2429] focus:outline-none focus:border-[#181A1D]"
             />
           </label>
           <label className="block min-w-0">
-            <span className="block text-xs font-semibold text-[#9A6F1D] mb-1.5">
+            <span className="block text-xs font-semibold text-[#855C12] mb-1.5">
               Роль сотрудника и точка контроля (Human-in-the-loop)
             </span>
             <AutoTextarea
               minRows={2}
               value={passport.humanInTheLoop}
               onChange={(e) => updateField('humanInTheLoop', e.target.value)}
-              className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-xs text-[#16181A] focus:outline-none focus:border-[#181A1D]"
+              className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-xs text-[#1F2429] focus:outline-none focus:border-[#181A1D]"
             />
           </label>
         </div>
@@ -520,10 +522,10 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
       <div className="bg-white border border-[#E2DDD4] rounded-[10px] p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E2DC] pb-3">
           <div>
-            <h2 className="text-sm font-semibold text-[#16181A]">
+            <h2 className="text-sm font-semibold text-[#0F1113]">
               Системы компании и готовность интеграций
             </h2>
-            <p className="text-xs text-[#52575C]">
+            <p className="text-xs text-[#3A4046]">
               Отметьте учётные системы, к которым уже есть доступ по API, экспорту или вебхукам
             </p>
           </div>
@@ -540,7 +542,7 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[680px] text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-[#E5E2DC] text-[#52575C]">
+              <tr className="border-b border-[#E5E2DC] text-[#3A4046]">
                 <th className="py-2 pr-3 font-medium">Готово</th>
                 <th className="py-2 pr-3 font-medium min-w-[160px]">Система</th>
                 <th className="py-2 pr-3 font-medium min-w-[120px]">Класс</th>
@@ -568,7 +570,7 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
                       onChange={(e) =>
                         updateIntegration(item.id, { name: e.target.value })
                       }
-                      className="w-full min-w-[160px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 font-medium text-[#16181A]"
+                      className="w-full min-w-[160px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 font-medium text-[#0F1113]"
                     />
                   </td>
                   <td className="py-2 pr-3">
@@ -577,7 +579,7 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
                       onChange={(e) =>
                         updateIntegration(item.id, { systemType: e.target.value })
                       }
-                      className="w-full min-w-[120px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 text-[#52575C]"
+                      className="w-full min-w-[120px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 text-[#1F2429]"
                     />
                   </td>
                   <td className="py-2 pr-3">
@@ -586,14 +588,14 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
                       onChange={(e) =>
                         updateIntegration(item.id, { notes: e.target.value })
                       }
-                      className="w-full min-w-[240px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 text-[#52575C]"
+                      className="w-full min-w-[240px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 text-[#1F2429]"
                     />
                   </td>
                   <td className="py-2 text-right no-print">
                     <button
                       type="button"
                       onClick={() => removeIntegration(item.id)}
-                      className="text-[#52575C] hover:text-[#B42318]"
+                      className="text-[#3A4046] hover:text-[#B42318]"
                       title="Удалить систему"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -610,17 +612,17 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
       <div className="bg-white border border-[#E2DDD4] rounded-[10px] p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E2DC] pb-3">
           <div>
-            <h2 className="text-sm font-semibold text-[#16181A]">
+            <h2 className="text-sm font-semibold text-[#0F1113]">
               Целевые метрики результата оптимизации
             </h2>
-            <p className="text-xs text-[#52575C]">
+            <p className="text-xs text-[#3A4046]">
               Контрольные показатели для оценки успешности внедрённых улучшений
             </p>
           </div>
           <button
             type="button"
             onClick={addCriterion}
-            className="no-print w-full sm:w-auto min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1 px-3 py-1.5 text-xs font-medium bg-white border border-[#D5CFC5] text-[#16181A] rounded-lg hover:bg-[#F6F4EF] whitespace-nowrap"
+            className="no-print w-full sm:w-auto min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1 px-3 py-1.5 text-xs font-medium bg-white border border-[#D5CFC5] text-[#0F1113] rounded-lg hover:bg-[#F6F4EF] whitespace-nowrap"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Добавить метрику</span>
@@ -630,7 +632,7 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[660px] text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-[#E5E2DC] text-[#52575C]">
+              <tr className="border-b border-[#E5E2DC] text-[#3A4046]">
                 <th className="py-2 pr-3 font-medium min-w-[210px]">Метрика</th>
                 <th className="py-2 pr-3 font-medium min-w-[160px]">Целевое значение</th>
                 <th className="py-2 pr-3 font-medium min-w-[200px]">Способ проверки</th>
@@ -646,7 +648,7 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
                       onChange={(e) =>
                         updateCriterion(c.id, { metric: e.target.value })
                       }
-                      className="w-full min-w-[210px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 font-medium text-[#16181A]"
+                      className="w-full min-w-[210px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 font-medium text-[#0F1113]"
                     />
                   </td>
                   <td className="py-2 pr-3">
@@ -666,14 +668,14 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
                           verificationMethod: e.target.value,
                         })
                       }
-                      className="w-full min-w-[200px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 text-[#52575C]"
+                      className="w-full min-w-[200px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 text-[#1F2429]"
                     />
                   </td>
                   <td className="py-2 text-right no-print">
                     <button
                       type="button"
                       onClick={() => removeCriterion(c.id)}
-                      className="text-[#52575C] hover:text-[#B42318]"
+                      className="text-[#3A4046] hover:text-[#B42318]"
                       title="Удалить метрику"
                     >
                       <Trash2 className="w-3.5 h-3.5" />

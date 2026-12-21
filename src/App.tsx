@@ -49,7 +49,7 @@ import {
   BriefBlock,
   CurrencyCode,
   ExchangeRateState,
-  FontScaleLevel,
+  FontScaleStep,
   IndustryKey,
   ProcessStep,
   ReadinessScores,
@@ -73,17 +73,29 @@ import {
 
 const STORAGE_KEY = 'ibs_presale_audit_studio_v1';
 
-const FONT_SCALE_FACTORS: Record<FontScaleLevel, number> = {
-  '90': 0.9,
-  '100': 1,
-  '115': 1.15,
-  '130': 1.3,
+interface FontScalePreset {
+  caption: string;
+  body: string;
+  h2: string;
+  h1: string;
+  hero: string;
+  kpi: string;
+}
+
+const FONT_SCALE_PRESETS: Record<FontScaleStep, FontScalePreset> = {
+  [-3]: { caption: '9px', body: '9px', h2: '11px', h1: '13px', hero: '18px', kpi: '20px' },
+  [-2]: { caption: '9.5px', body: '10px', h2: '12px', h1: '14px', hero: '20px', kpi: '22px' },
+  [-1]: { caption: '10px', body: '11px', h2: '13px', h1: '15px', hero: '22px', kpi: '24px' },
+  [0]: { caption: '11px', body: '12px', h2: '14px', h1: '16px', hero: '24px', kpi: '26px' },
+  [1]: { caption: '12.5px', body: '14px', h2: '16px', h1: '18px', hero: '27px', kpi: '29px' },
+  [2]: { caption: '14px', body: '16px', h2: '18px', h1: '20px', hero: '30px', kpi: '32px' },
+  [3]: { caption: '15.5px', body: '18px', h2: '20px', h1: '22px', hero: '34px', kpi: '36px' },
 };
 
 interface PersistedWorkspace {
   activeIndustry: IndustryKey;
   currency: CurrencyCode;
-  fontScale: FontScaleLevel;
+  fontScale: FontScaleStep;
   exchangeRates: ExchangeRateState;
   briefPlaceholderMigrated?: boolean;
   casesByIndustry: Partial<Record<IndustryKey, AuditCaseState>>;
@@ -105,8 +117,21 @@ const NAV_ITEMS: {
   { id: 'guide', num: '07.', label: 'Как пользоваться', Icon: BookOpen },
 ];
 
-function isValidFontScale(val: unknown): val is FontScaleLevel {
-  return val === '90' || val === '100' || val === '115' || val === '130';
+function parseFontScaleStep(val: unknown): FontScaleStep {
+  if (typeof val === 'number' && Number.isInteger(val) && val >= -3 && val <= 3) {
+    return val as FontScaleStep;
+  }
+  if (val === '90') return -1;
+  if (val === '100') return 0;
+  if (val === '115') return 1;
+  if (val === '130') return 2;
+  return 0;
+}
+
+function formatFontStep(step: FontScaleStep): string {
+  if (step > 0) return `+${step}`;
+  if (step < 0) return `−${Math.abs(step)}`;
+  return '0';
 }
 
 function loadInitialWorkspace(): PersistedWorkspace {
@@ -193,9 +218,7 @@ function loadInitialWorkspace(): PersistedWorkspace {
         return {
           activeIndustry: parsed.activeIndustry,
           currency: parsed.currency ?? 'KZT',
-          fontScale: isValidFontScale(parsed.fontScale)
-            ? parsed.fontScale
-            : '100',
+          fontScale: parseFontScaleStep(parsed.fontScale),
           exchangeRates,
           briefPlaceholderMigrated: true,
           casesByIndustry,
@@ -208,7 +231,7 @@ function loadInitialWorkspace(): PersistedWorkspace {
   return {
     activeIndustry: 'b2b_sales',
     currency: 'KZT',
-    fontScale: '100',
+    fontScale: 0,
     exchangeRates: defaultRates,
     briefPlaceholderMigrated: true,
     casesByIndustry: {
@@ -262,10 +285,21 @@ export default function App() {
     }
   }, [workspace]);
 
-  // Apply root font scale CSS variable synchronously before paint
+  // Apply root CSS typography variables synchronously before paint and notify AutoTextarea
   useLayoutEffect(() => {
-    const factor = FONT_SCALE_FACTORS[workspace.fontScale] ?? 1;
-    document.documentElement.style.setProperty('--ui-font-scale', String(factor));
+    const preset =
+      FONT_SCALE_PRESETS[workspace.fontScale] ?? FONT_SCALE_PRESETS[0];
+    const root = document.documentElement;
+    root.style.setProperty('--fs-caption', preset.caption);
+    root.style.setProperty('--fs-body', preset.body);
+    root.style.setProperty('--fs-h2', preset.h2);
+    root.style.setProperty('--fs-h1', preset.h1);
+    root.style.setProperty('--fs-hero', preset.hero);
+    root.style.setProperty('--fs-kpi', preset.kpi);
+    root.setAttribute('data-font-step', String(workspace.fontScale));
+    window.dispatchEvent(
+      new CustomEvent('ibs:font-scale-change', { detail: workspace.fontScale })
+    );
   }, [workspace.fontScale]);
 
   // Close export dropdown on outside click
@@ -588,8 +622,97 @@ export default function App() {
       : INDUSTRY_OPTIONS.find((o) => o.key === activeAudit.industryKey)
           ?.label ?? '';
 
+  const fontStep = workspace.fontScale;
+  const fontPreset = FONT_SCALE_PRESETS[fontStep] ?? FONT_SCALE_PRESETS[0];
+
+  const renderFontScaleControl = (isMobile: boolean) => {
+    const minH = isMobile ? 'min-h-[38px]' : 'min-h-[34px]';
+    return (
+      <div
+        className="inline-flex items-center p-0.5 bg-[#E5E2DC] rounded-lg shrink-0"
+        role="group"
+        aria-label="Размер шрифта"
+      >
+        <button
+          type="button"
+          disabled={fontStep <= -3}
+          onClick={() =>
+            setWorkspace((prev) => ({
+              ...prev,
+              fontScale: Math.max(-3, prev.fontScale - 1) as FontScaleStep,
+            }))
+          }
+          title={
+            fontStep <= -3
+              ? 'Минимальный размер шрифта (шаг −3: 9px)'
+              : `Уменьшить шрифт (сейчас ${fontPreset.body}, шаг ${formatFontStep(
+                  fontStep
+                )})`
+          }
+          aria-label="Уменьшить шрифт"
+          className={`${minH} min-w-[30px] px-2 py-1 text-[13px] font-semibold rounded-md transition-colors text-[#0F1113] hover:bg-white/65 disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-transparent tabular-nums`}
+        >
+          −
+        </button>
+
+        <button
+          type="button"
+          onClick={() =>
+            setWorkspace((prev) => ({
+              ...prev,
+              fontScale: 0,
+            }))
+          }
+          aria-pressed={fontStep === 0}
+          aria-label="Сбросить размер шрифта к базовому"
+          title={
+            fontStep === 0
+              ? 'Базовый размер шрифта (шаг 0: текст 12px · карточки 14px · секции 16px)'
+              : `Сбросить к базовому размеру (сейчас шаг ${formatFontStep(
+                  fontStep
+                )}: текст ${fontPreset.body} · карточки ${fontPreset.h2} · секции ${fontPreset.h1})`
+          }
+          className={`${minH} min-w-[34px] px-2.5 py-1 text-[12px] font-semibold rounded-md transition-colors whitespace-nowrap tabular-nums inline-flex items-center justify-center ${
+            fontStep === 0
+              ? 'bg-[#181A1D] text-white'
+              : 'bg-white/80 text-[#0F1113] hover:bg-white'
+          }`}
+        >
+          <span>A</span>
+          {fontStep !== 0 && (
+            <span className="ml-1 text-[10px] font-semibold text-[#855C12]">
+              {formatFontStep(fontStep)}
+            </span>
+          )}
+        </button>
+
+        <button
+          type="button"
+          disabled={fontStep >= 3}
+          onClick={() =>
+            setWorkspace((prev) => ({
+              ...prev,
+              fontScale: Math.min(3, prev.fontScale + 1) as FontScaleStep,
+            }))
+          }
+          title={
+            fontStep >= 3
+              ? 'Максимальный размер шрифта (шаг +3: 18px)'
+              : `Увеличить шрифт (сейчас ${fontPreset.body}, шаг ${formatFontStep(
+                  fontStep
+                )})`
+          }
+          aria-label="Увеличить шрифт"
+          className={`${minH} min-w-[30px] px-2 py-1 text-[13px] font-semibold rounded-md transition-colors text-[#0F1113] hover:bg-white/65 disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-transparent tabular-nums`}
+        >
+          +
+        </button>
+      </div>
+    );
+  };
+
   return (
-    <div className="min-h-screen flex bg-[#F6F4EF] text-[#16181A] overflow-x-clip">
+    <div className="min-h-screen flex bg-[#F6F4EF] text-[#0F1113] overflow-x-clip">
       {/* Mobile & Tablet Sidebar Backdrop (< 1024px) */}
       {mobileMenuOpen && (
         <div
@@ -659,7 +782,7 @@ export default function App() {
                       !num ? 'text-[#C89B3C]' : 'opacity-85'
                     }`}
                   />
-                  <span className="leading-snug">{label}</span>
+                  <span className="leading-snug ibs-sidebar-nav-text">{label}</span>
                 </button>
               );
             })}
@@ -699,7 +822,7 @@ export default function App() {
             <span>Начать свою диагностику</span>
           </button>
 
-          <div className="pt-2 border-t border-white/[0.08] text-[10.5px] text-[#8B9299] leading-snug whitespace-nowrap">
+          <div className="pt-2 border-t border-white/[0.08] ibs-dev-credit text-[#8B9299] leading-snug whitespace-nowrap">
             Разработчик:{' '}
             <a
               href="https://t.me/AllexMaster"
@@ -724,7 +847,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(true)}
-                  className="lg:hidden min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg border border-[#D5CFC5] text-[#16181A] hover:bg-[#F6F4EF] shrink-0"
+                  className="lg:hidden min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg border border-[#D5CFC5] text-[#0F1113] hover:bg-[#F6F4EF] shrink-0"
                   aria-label="Открыть навигацию"
                 >
                   <Menu className="w-4 h-4" />
@@ -740,22 +863,22 @@ export default function App() {
                     alt="IBS"
                     className="h-7 w-auto shrink-0 object-contain select-none"
                   />
-                  <span className="md:hidden text-xs font-semibold text-[#16181A] truncate max-w-[108px]">
+                  <span className="md:hidden text-xs font-semibold text-[#0F1113] truncate max-w-[108px]">
                     IBS Audit
                   </span>
                 </button>
 
                 {/* Breadcrumbs (tablet & desktop) */}
-                <div className="hidden md:flex flex-wrap items-center gap-1.5 text-[12px] text-[#52575C] min-w-0 mr-1">
+                <div className="hidden md:flex flex-wrap items-center gap-1.5 text-[12px] text-[#3A4046] min-w-0 mr-1">
                   <button
                     type="button"
                     onClick={() => setActiveTab('home')}
-                    className="hover:text-[#16181A] transition-colors shrink-0"
+                    className="hover:text-[#0F1113] transition-colors shrink-0"
                   >
                     Главная
                   </button>
                   <span aria-hidden="true">/</span>
-                  <span className="font-medium text-[#16181A] leading-snug">
+                  <span className="font-medium text-[#0F1113] leading-snug">
                     {activeTab === 'home'
                       ? 'Обзор возможностей'
                       : (() => {
@@ -776,7 +899,7 @@ export default function App() {
                     onChange={(e) =>
                       handleSelectIndustry(e.target.value as IndustryKey)
                     }
-                    className="w-full min-h-[38px] rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-[12px] font-medium text-[#16181A] focus:outline-none focus:border-[#181A1D]"
+                    className="w-full min-h-[38px] rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-[12px] font-medium text-[#0F1113] focus:outline-none focus:border-[#181A1D]"
                   >
                     {INDUSTRY_OPTIONS.map((opt) => (
                       <option key={opt.key} value={opt.key}>
@@ -794,7 +917,7 @@ export default function App() {
                   onClick={handleManualSave}
                   title="Сохранить локально"
                   aria-label="Сохранить локально"
-                  className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg bg-white border border-[#D5CFC5] text-[#16181A] hover:bg-[#F6F4EF] transition-colors shrink-0"
+                  className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg bg-white border border-[#D5CFC5] text-[#0F1113] hover:bg-[#F6F4EF] transition-colors shrink-0"
                 >
                   <Save className="w-4 h-4 shrink-0" />
                 </button>
@@ -841,7 +964,7 @@ export default function App() {
                         className={`min-h-[34px] px-2.5 py-1 text-[12px] font-medium rounded-md transition-colors whitespace-nowrap tabular-nums ${
                           active
                             ? 'bg-[#181A1D] text-white'
-                            : 'text-[#52575C] hover:text-[#16181A]'
+                            : 'text-[#3A4046] hover:text-[#0F1113]'
                         }`}
                       >
                         {label}
@@ -856,72 +979,22 @@ export default function App() {
                   title="Синхронизация курсов Нацбанка РК / ЦБ РФ и ручная настройка"
                   className={`min-h-[36px] inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[12px] font-medium bg-white border rounded-lg hover:bg-[#F6F4EF] transition-colors whitespace-nowrap shrink-0 ${
                     workspace.exchangeRates.status === 'manual'
-                      ? 'border-[#9A6F1D] text-[#16181A]'
-                      : 'border-[#D5CFC5] text-[#16181A]'
+                      ? 'border-[#855C12] text-[#0F1113]'
+                      : 'border-[#D5CFC5] text-[#0F1113]'
                   }`}
                 >
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#9A6F1D] shrink-0" />
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#855C12] shrink-0" />
                   <span>Актуальный курс</span>
                 </button>
 
-                {/* Font size switcher capsule */}
-                <div
-                  className="inline-flex items-center p-0.5 bg-[#E5E2DC] rounded-lg shrink-0"
-                  role="group"
-                  aria-label="Размер шрифта"
-                >
-                  {(
-                    [
-                      {
-                        level: '90',
-                        label: 'A-',
-                        title: 'Уменьшить шрифт (90%)',
-                      },
-                      {
-                        level: '100',
-                        label: 'A',
-                        title: 'Стандартный размер (100%)',
-                      },
-                      {
-                        level: '115',
-                        label: 'A+',
-                        title: 'Увеличить шрифт (115% — крупный)',
-                      },
-                      {
-                        level: '130',
-                        label: 'A++',
-                        title: 'Увеличить шрифт (130% — презентационный)',
-                      },
-                    ] as { level: FontScaleLevel; label: string; title: string }[]
-                  ).map(({ level, label, title }) => {
-                    const active = workspace.fontScale === level;
-                    return (
-                      <button
-                        key={level}
-                        type="button"
-                        title={title}
-                        aria-label={title}
-                        aria-pressed={active}
-                        onClick={() =>
-                          setWorkspace((prev) => ({ ...prev, fontScale: level }))
-                        }
-                        className={`min-h-[34px] px-2 py-1 text-[12px] font-medium rounded-md transition-colors whitespace-nowrap tabular-nums ${
-                          active
-                            ? 'bg-[#181A1D] text-white'
-                            : 'text-[#52575C] hover:text-[#16181A]'
-                        }`}
-                      >
-                        {label}
-                      </button>
-                    );
-                  })}
-                </div>
+                {/* Font size switcher capsule [ − | A | + ] */}
+                {renderFontScaleControl(false)}
 
                 <button
                   type="button"
                   onClick={handleResetCase}
                   title="Сбросить изменения к эталону"
-                  className="min-h-[36px] inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[12px] font-medium bg-white border border-[#D5CFC5] text-[#16181A] rounded-lg hover:bg-[#F6F4EF] transition-colors whitespace-nowrap shrink-0"
+                  className="min-h-[36px] inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[12px] font-medium bg-white border border-[#D5CFC5] text-[#0F1113] rounded-lg hover:bg-[#F6F4EF] transition-colors whitespace-nowrap shrink-0"
                 >
                   <RotateCcw className="w-3.5 h-3.5 shrink-0" />
                   <span className="hidden xl:inline">Сбросить</span>
@@ -931,7 +1004,7 @@ export default function App() {
                   type="button"
                   onClick={handleManualSave}
                   title="Сохранить локально"
-                  className="min-h-[36px] inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[12px] font-medium bg-white border border-[#D5CFC5] text-[#16181A] rounded-lg hover:bg-[#F6F4EF] transition-colors whitespace-nowrap shrink-0"
+                  className="min-h-[36px] inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[12px] font-medium bg-white border border-[#D5CFC5] text-[#0F1113] rounded-lg hover:bg-[#F6F4EF] transition-colors whitespace-nowrap shrink-0"
                 >
                   <Save className="w-3.5 h-3.5 shrink-0" />
                   <span className="hidden xl:inline">Сохранить</span>
@@ -960,12 +1033,12 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleExportOffice('docx')}
-                      className="w-full min-h-[44px] px-3.5 py-2 text-left text-xs hover:bg-[#F6F4EF] flex items-center gap-2.5 text-[#16181A]"
+                      className="w-full min-h-[44px] px-3.5 py-2 text-left text-xs hover:bg-[#F6F4EF] flex items-center gap-2.5 text-[#0F1113]"
                     >
                       <FileText className="w-4 h-4 text-[#181A1D] shrink-0" />
                       <div className="min-w-0">
                         <div className="font-medium">Word (.docx)</div>
-                        <div className="text-[11px] text-[#52575C]">
+                        <div className="text-[11px] text-[#3A4046]">
                           Аналитический отчёт об оптимизации
                         </div>
                       </div>
@@ -974,12 +1047,12 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleExportOffice('xlsx')}
-                      className="w-full min-h-[44px] px-3.5 py-2 text-left text-xs hover:bg-[#F6F4EF] flex items-center gap-2.5 text-[#16181A]"
+                      className="w-full min-h-[44px] px-3.5 py-2 text-left text-xs hover:bg-[#F6F4EF] flex items-center gap-2.5 text-[#0F1113]"
                     >
                       <FileSpreadsheet className="w-4 h-4 text-[#047857] shrink-0" />
                       <div className="min-w-0">
                         <div className="font-medium">Excel (.xlsx)</div>
-                        <div className="text-[11px] text-[#52575C]">
+                        <div className="text-[11px] text-[#3A4046]">
                           Финмодель потерь и экономии с формулами
                         </div>
                       </div>
@@ -988,12 +1061,12 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleExportOffice('pptx')}
-                      className="w-full min-h-[44px] px-3.5 py-2 text-left text-xs hover:bg-[#F6F4EF] flex items-center gap-2.5 text-[#16181A]"
+                      className="w-full min-h-[44px] px-3.5 py-2 text-left text-xs hover:bg-[#F6F4EF] flex items-center gap-2.5 text-[#0F1113]"
                     >
-                      <Presentation className="w-4 h-4 text-[#9A6F1D] shrink-0" />
+                      <Presentation className="w-4 h-4 text-[#855C12] shrink-0" />
                       <div className="min-w-0">
                         <div className="font-medium">PowerPoint (.pptx)</div>
-                        <div className="text-[11px] text-[#52575C]">
+                        <div className="text-[11px] text-[#3A4046]">
                           Презентация оптимизации (7 слайдов)
                         </div>
                       </div>
@@ -1002,12 +1075,12 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleExportOffice('pdf')}
-                      className="w-full min-h-[44px] px-3.5 py-2 text-left text-xs hover:bg-[#F6F4EF] flex items-center gap-2.5 text-[#16181A]"
+                      className="w-full min-h-[44px] px-3.5 py-2 text-left text-xs hover:bg-[#F6F4EF] flex items-center gap-2.5 text-[#0F1113]"
                     >
                       <FileDown className="w-4 h-4 text-[#B42318] shrink-0" />
                       <div className="min-w-0">
                         <div className="font-medium">Отчёт в PDF (.pdf)</div>
-                        <div className="text-[11px] text-[#52575C]">
+                        <div className="text-[11px] text-[#3A4046]">
                           Готовый файл с кириллицей, датой и подписью разработчика
                         </div>
                       </div>
@@ -1018,18 +1091,18 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleExportOffice('print')}
-                      className="w-full min-h-[42px] px-3.5 py-2 text-left text-xs hover:bg-[#F6F4EF] flex items-center gap-2.5 text-[#16181A]"
+                      className="w-full min-h-[42px] px-3.5 py-2 text-left text-xs hover:bg-[#F6F4EF] flex items-center gap-2.5 text-[#1F2429]"
                     >
-                      <Printer className="w-4 h-4 text-[#52575C] shrink-0" />
+                      <Printer className="w-4 h-4 text-[#3A4046] shrink-0" />
                       <span>Печать / Сохранить PDF</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleExportOffice('json')}
-                      className="w-full min-h-[42px] px-3.5 py-2 text-left text-xs hover:bg-[#F6F4EF] flex items-center gap-2.5 text-[#16181A]"
+                      className="w-full min-h-[42px] px-3.5 py-2 text-left text-xs hover:bg-[#F6F4EF] flex items-center gap-2.5 text-[#1F2429]"
                     >
-                      <Download className="w-4 h-4 text-[#52575C] shrink-0" />
+                      <Download className="w-4 h-4 text-[#3A4046] shrink-0" />
                       <span>Экспорт черновика (.json)</span>
                     </button>
 
@@ -1039,9 +1112,9 @@ export default function App() {
                         setExportMenuOpen(false);
                         jsonInputRef.current?.click();
                       }}
-                      className="w-full min-h-[42px] px-3.5 py-2 text-left text-xs hover:bg-[#F6F4EF] flex items-center gap-2.5 text-[#16181A]"
+                      className="w-full min-h-[42px] px-3.5 py-2 text-left text-xs hover:bg-[#F6F4EF] flex items-center gap-2.5 text-[#1F2429]"
                     >
-                      <Upload className="w-4 h-4 text-[#52575C] shrink-0" />
+                      <Upload className="w-4 h-4 text-[#3A4046] shrink-0" />
                       <span>Импорт черновика (.json)</span>
                     </button>
                   </div>
@@ -1071,7 +1144,7 @@ export default function App() {
               onChange={(e) =>
                 handleSelectIndustry(e.target.value as IndustryKey)
               }
-              className="flex-1 min-w-0 min-h-[40px] rounded-lg border border-[#D5CFC5] bg-white px-3 py-1.5 font-medium text-[#16181A] focus:outline-none focus:border-[#181A1D]"
+              className="flex-1 min-w-0 min-h-[40px] rounded-lg border border-[#D5CFC5] bg-white px-3 py-1.5 font-medium text-[#0F1113] focus:outline-none focus:border-[#181A1D]"
             >
               {INDUSTRY_OPTIONS.map((opt) => (
                 <option key={opt.key} value={opt.key}>
@@ -1085,7 +1158,7 @@ export default function App() {
               onClick={handleResetCase}
               title="Сбросить изменения к эталону"
               aria-label="Сбросить изменения к эталону"
-              className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg bg-white border border-[#D5CFC5] text-[#16181A] hover:bg-[#F6F4EF] transition-colors shrink-0"
+              className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg bg-white border border-[#D5CFC5] text-[#0F1113] hover:bg-[#F6F4EF] transition-colors shrink-0"
             >
               <RotateCcw className="w-4 h-4 shrink-0" />
             </button>
@@ -1116,7 +1189,7 @@ export default function App() {
                     className={`min-h-[38px] px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap tabular-nums ${
                       active
                         ? 'bg-[#181A1D] text-white'
-                        : 'text-[#52575C] hover:text-[#16181A]'
+                        : 'text-[#3A4046] hover:text-[#0F1113]'
                     }`}
                   >
                     {label}
@@ -1130,55 +1203,21 @@ export default function App() {
               onClick={() => setRateModalOpen(true)}
               className={`min-h-[40px] inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-white border rounded-lg hover:bg-[#F6F4EF] transition-colors whitespace-nowrap shrink-0 ${
                 workspace.exchangeRates.status === 'manual'
-                  ? 'border-[#9A6F1D] text-[#16181A]'
-                  : 'border-[#D5CFC5] text-[#16181A]'
+                  ? 'border-[#855C12] text-[#0F1113]'
+                  : 'border-[#D5CFC5] text-[#0F1113]'
               }`}
             >
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#9A6F1D] shrink-0" />
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#855C12] shrink-0" />
               <span>Актуальный курс</span>
             </button>
 
-            {/* Font size switcher capsule */}
-            <div
-              className="inline-flex items-center p-0.5 bg-[#E5E2DC] rounded-lg shrink-0"
-              role="group"
-              aria-label="Размер шрифта"
-            >
-              {(
-                [
-                  { level: '90', label: 'A-', title: 'Уменьшить шрифт (90%)' },
-                  { level: '100', label: 'A', title: 'Стандартный размер (100%)' },
-                  { level: '115', label: 'A+', title: 'Увеличить шрифт (115%)' },
-                  { level: '130', label: 'A++', title: 'Увеличить шрифт (130%)' },
-                ] as { level: FontScaleLevel; label: string; title: string }[]
-              ).map(({ level, label, title }) => {
-                const active = workspace.fontScale === level;
-                return (
-                  <button
-                    key={level}
-                    type="button"
-                    title={title}
-                    aria-label={title}
-                    aria-pressed={active}
-                    onClick={() =>
-                      setWorkspace((prev) => ({ ...prev, fontScale: level }))
-                    }
-                    className={`min-h-[38px] px-2 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap tabular-nums ${
-                      active
-                        ? 'bg-[#181A1D] text-white'
-                        : 'text-[#52575C] hover:text-[#16181A]'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
+            {/* Font size switcher capsule [ − | A | + ] */}
+            {renderFontScaleControl(true)}
           </div>
         </div>
 
         {/* Print-only header */}
-        <div className="hidden print-only px-2 pb-4 mb-4 border-b border-[#D5CFC5]">
+        <div className="ibs-scale-scope hidden print-only px-2 pb-4 mb-4 border-b border-[#D5CFC5]">
           <div className="flex items-start justify-between gap-4">
             <div>
               <img
@@ -1186,13 +1225,13 @@ export default function App() {
                 alt="Intelligent Business Systems"
                 className="h-9 w-auto object-contain mb-2"
               />
-              <div className="text-xs font-semibold text-[#9A6F1D]">
+              <div className="fs-body font-semibold text-[#855C12]">
                 IBS Process Audit · Аналитический отчёт об оптимизации процессов
               </div>
-              <div className="text-lg font-bold text-[#16181A]">
+              <div className="fs-h1 font-bold text-[#0F1113]">
                 {activeAudit.caseTitle.trim() || currentIndustryLabel}
               </div>
-              <div className="text-xs text-[#52575C] tabular-nums">
+              <div className="fs-body text-[#3A4046] tabular-nums">
                 {activeAudit.clientCompany.trim() || 'Компания не указана'} ·{' '}
                 {currentIndustryLabel} · {activeAudit.auditDate} · ID:{' '}
                 {activeAudit.caseId}
@@ -1206,7 +1245,7 @@ export default function App() {
         </div>
 
         {/* Workspace Viewport */}
-        <main className="flex-1 px-3 py-3 sm:px-5 sm:py-5 lg:px-7 lg:py-6 xl:px-8 xl:py-7 max-w-[1440px] w-full mx-auto min-w-0 print-container">
+        <main className="ibs-scale-scope flex-1 px-3 py-3 sm:px-5 sm:py-5 lg:px-7 lg:py-6 xl:px-8 xl:py-7 max-w-[1440px] w-full mx-auto min-w-0 print-container">
           {activeTab === 'home' && (
             <HomeTab
               onStartNewAudit={() => {
@@ -1440,13 +1479,13 @@ export default function App() {
 
         {/* Bottom-right workspace attribution */}
         <footer className="px-3 sm:px-5 lg:px-7 xl:px-8 pb-4 pt-1 max-w-[1440px] w-full mx-auto flex justify-end">
-          <div className="text-[11px] text-[#52575C] whitespace-nowrap">
+          <div className="ibs-dev-credit text-[#3A4046] whitespace-nowrap">
             Разработчик:{' '}
             <a
               href="https://t.me/AllexMaster"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[#9A6F1D] hover:text-[#7C5814] hover:underline transition-colors"
+              className="font-medium text-[#855C12] hover:text-[#6B490D] hover:underline transition-colors"
             >
               Intelligent Business Systems® 2026
             </a>

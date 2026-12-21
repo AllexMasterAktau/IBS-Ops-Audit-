@@ -19,9 +19,9 @@ export function StatusPill({ status, label, compact = false }: StatusPillProps) 
       Icon: CheckCircle2,
     },
     ochre: {
-      bg: 'bg-[#9A6F1D]/10',
-      border: 'border-[#9A6F1D]/30',
-      text: 'text-[#9A6F1D]',
+      bg: 'bg-[#855C12]/10',
+      border: 'border-[#855C12]/35',
+      text: 'text-[#855C12]',
       Icon: AlertTriangle,
     },
     red: {

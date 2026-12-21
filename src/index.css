@@ -1,12 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --ui-font-scale: 1;
+  --fs-caption: 11px;
+  --fs-body: 12px;
+  --fs-h2: 14px;
+  --fs-h1: 16px;
+  --fs-hero: 24px;
+  --fs-kpi: 26px;
 }
 
 @layer base {
   html {
-    font-size: calc(16px * var(--ui-font-scale, 1));
+    font-size: 16px;
     overflow-x: clip;
   }
 
@@ -14,7 +19,7 @@
   body {
     font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     background-color: #F6F4EF;
-    color: #16181A;
+    color: #0F1113;
     overflow-x: clip;
   }
 
@@ -28,12 +33,74 @@
   }
 }
 
-/* Prevent mobile Safari/Chrome auto-zoom on input focus (<768px) */
+/* Dynamic 7-step typography scale classes */
+.fs-caption {
+  font-size: var(--fs-caption);
+}
+
+.fs-body {
+  font-size: var(--fs-body);
+}
+
+.fs-h2 {
+  font-size: var(--fs-h2);
+}
+
+.fs-h1 {
+  font-size: var(--fs-h1);
+}
+
+.fs-hero {
+  font-size: var(--fs-hero);
+}
+
+.fs-kpi {
+  font-size: var(--fs-kpi);
+}
+
+/* Ensure all workspace/modal typography utilities respond cleanly to CSS variables */
+.ibs-scale-scope .text-\[10px\],
+.ibs-scale-scope .text-\[11px\] {
+  font-size: var(--fs-caption);
+}
+
+.ibs-scale-scope .text-xs,
+.ibs-scale-scope .text-\[12px\],
+.ibs-scale-scope .text-\[13px\] {
+  font-size: var(--fs-body);
+}
+
+.ibs-scale-scope .text-sm {
+  font-size: var(--fs-h2);
+}
+
+.ibs-scale-scope .text-base,
+.ibs-scale-scope .text-lg,
+.ibs-scale-scope .text-xl {
+  font-size: var(--fs-h1);
+}
+
+.ibs-scale-scope .text-2xl {
+  font-size: var(--fs-kpi);
+}
+
+/* Gentle clamped scale for sidebar navigation items so 308px sidebar never breaks */
+.ibs-sidebar-nav-text {
+  font-size: clamp(11px, var(--fs-body, 12px), 14px);
+}
+
+/* Protect developer attribution from wrapping or clipping at any font scale step */
+.ibs-dev-credit {
+  font-size: 10.5px !important;
+  white-space: nowrap;
+}
+
+/* Prevent mobile Safari/Chrome auto-zoom on input focus (<768px) while respecting larger steps */
 @media (max-width: 767px) {
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-  textarea,
-  select {
-    font-size: max(16px, 1rem) !important;
+  .ibs-scale-scope input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .ibs-scale-scope textarea,
+  .ibs-scale-scope select {
+    font-size: max(16px, var(--fs-body, 12px)) !important;
   }
 }
 
@@ -137,13 +204,20 @@ input[type="range"].ibs-slider::-moz-range-thumb {
     margin: 14mm 12mm;
   }
 
+  :root,
   html {
     font-size: 16px !important;
+    --fs-caption: 11px !important;
+    --fs-body: 12px !important;
+    --fs-h2: 14px !important;
+    --fs-h1: 16px !important;
+    --fs-hero: 24px !important;
+    --fs-kpi: 26px !important;
   }
 
   body {
     background-color: #FFFFFF !important;
-    color: #16181A !important;
+    color: #0F1113 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

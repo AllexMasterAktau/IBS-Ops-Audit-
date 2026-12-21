@@ -70,17 +70,27 @@ export const AutoTextarea = forwardRef<HTMLTextAreaElement, AutoTextareaProps>(
       adjustHeight();
     }, [adjustHeight, value, placeholder, minRows, fontScale]);
 
-    // Recalculate on element resize, global --ui-font-scale style mutations, window resize, and font load
+    // Recalculate on element resize, global font-scale style/attribute mutations, window resize, and font load
     useEffect(() => {
       const el = innerRef.current;
       if (!el) return;
 
       let rafId = 0;
+      let timerId: ReturnType<typeof setTimeout> | null = null;
       const scheduleAdjust = () => {
         cancelAnimationFrame(rafId);
+        if (timerId !== null) clearTimeout(timerId);
         rafId = requestAnimationFrame(() => {
           adjustHeight();
         });
+        timerId = setTimeout(() => {
+          adjustHeight();
+        }, 50);
+      };
+
+      const onFontScaleChange = () => {
+        adjustHeight();
+        scheduleAdjust();
       };
 
       const resizeObserver =
@@ -98,9 +108,10 @@ export const AutoTextarea = forwardRef<HTMLTextAreaElement, AutoTextareaProps>(
           : null;
       mutationObserver?.observe(document.documentElement, {
         attributes: true,
-        attributeFilter: ['style', 'class'],
+        attributeFilter: ['style', 'class', 'data-font-step'],
       });
 
+      window.addEventListener('ibs:font-scale-change', onFontScaleChange);
       window.addEventListener('resize', scheduleAdjust);
 
       if (document.fonts && document.fonts.ready) {
@@ -111,8 +122,10 @@ export const AutoTextarea = forwardRef<HTMLTextAreaElement, AutoTextareaProps>(
 
       return () => {
         cancelAnimationFrame(rafId);
+        if (timerId !== null) clearTimeout(timerId);
         resizeObserver?.disconnect();
         mutationObserver?.disconnect();
+        window.removeEventListener('ibs:font-scale-change', onFontScaleChange);
         window.removeEventListener('resize', scheduleAdjust);
       };
     }, [adjustHeight]);

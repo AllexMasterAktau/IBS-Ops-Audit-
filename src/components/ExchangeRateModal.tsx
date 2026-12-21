@@ -88,11 +88,11 @@ export function ExchangeRateModal({
       : rates.status === 'manual'
       ? {
           text: 'Вручную',
-          cls: 'bg-[#9A6F1D]/12 text-[#9A6F1D] border-[#9A6F1D]/35',
+          cls: 'bg-[#855C12]/12 text-[#855C12] border-[#855C12]/35',
         }
       : {
           text: `Из кэша (${rates.updatedAt})`,
-          cls: 'bg-[#9A6F1D]/10 text-[#9A6F1D] border-[#9A6F1D]/30',
+          cls: 'bg-[#855C12]/10 text-[#855C12] border-[#855C12]/30',
         };
 
   return (
@@ -104,7 +104,7 @@ export function ExchangeRateModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[calc(100vw-24px)] sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-[10px] border border-[#E2DDD4] bg-white p-4 sm:p-6 space-y-4"
+        className="ibs-scale-scope w-full max-w-[calc(100vw-24px)] sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-[10px] border border-[#E2DDD4] bg-white p-4 sm:p-6 space-y-4"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3 border-b border-[#E5E2DC] pb-3">
@@ -112,7 +112,7 @@ export function ExchangeRateModal({
             <div className="flex flex-wrap items-center gap-2">
               <h2
                 id="exchange-modal-title"
-                className="text-base font-semibold text-[#16181A]"
+                className="text-base font-semibold text-[#0F1113]"
               >
                 Актуальный курс валют
               </h2>
@@ -122,7 +122,7 @@ export function ExchangeRateModal({
                 {statusBadge.text}
               </span>
             </div>
-            <p className="mt-1 text-xs text-[#52575C] tabular-nums">
+            <p className="mt-1 text-xs text-[#3A4046] tabular-nums">
               Обновлено: {rates.updatedAt}
             </p>
           </div>
@@ -130,7 +130,7 @@ export function ExchangeRateModal({
           <button
             type="button"
             onClick={onClose}
-            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center text-[#52575C] hover:text-[#16181A] rounded-lg hover:bg-[#F6F4EF] shrink-0"
+            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center text-[#3A4046] hover:text-[#0F1113] rounded-lg hover:bg-[#F6F4EF] shrink-0"
             aria-label="Закрыть окно курсов"
           >
             <X className="w-4 h-4" />
@@ -140,14 +140,14 @@ export function ExchangeRateModal({
         {/* Official Sources */}
         <div className="rounded-lg border border-[#E2DDD4] bg-[#FCFBFA] p-3 text-xs space-y-1">
           <div className="flex justify-between gap-2">
-            <span className="text-[#52575C]">Источник RUB (ЦБ РФ):</span>
-            <span className="font-medium text-[#16181A] text-right">
+            <span className="text-[#3A4046]">Источник RUB (ЦБ РФ):</span>
+            <span className="font-medium text-[#0F1113] text-right">
               {rates.cbrSourceLabel}
             </span>
           </div>
           <div className="flex justify-between gap-2">
-            <span className="text-[#52575C]">Источник KZT (РК):</span>
-            <span className="font-medium text-[#16181A] text-right">
+            <span className="text-[#3A4046]">Источник KZT (РК):</span>
+            <span className="font-medium text-[#0F1113] text-right">
               {rates.nbkSourceLabel}
             </span>
           </div>
@@ -157,7 +157,7 @@ export function ExchangeRateModal({
         <form onSubmit={handleApply} className="space-y-3">
           <div className="space-y-3">
             <label className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-3 text-sm">
-              <span className="font-medium text-[#16181A] whitespace-nowrap">
+              <span className="font-medium text-[#0F1113] whitespace-nowrap">
                 1 USD =
               </span>
               <div className="flex items-center gap-2 w-full sm:flex-1 sm:max-w-[240px]">
@@ -167,16 +167,16 @@ export function ExchangeRateModal({
                   min="0.01"
                   value={usdKztStr}
                   onChange={(e) => handleUsdKztChange(e.target.value)}
-                  className="w-full min-h-[40px] rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-sm font-semibold text-[#16181A] tabular-nums focus:outline-none focus:border-[#181A1D]"
+                  className="w-full min-h-[40px] rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-sm font-semibold text-[#0F1113] tabular-nums focus:outline-none focus:border-[#181A1D]"
                 />
-                <span className="text-xs text-[#52575C] w-14 shrink-0">
+                <span className="text-xs text-[#3A4046] font-medium w-14 shrink-0">
                   ₸ (KZT)
                 </span>
               </div>
             </label>
 
             <label className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-3 text-sm">
-              <span className="font-medium text-[#16181A] whitespace-nowrap">
+              <span className="font-medium text-[#0F1113] whitespace-nowrap">
                 1 USD =
               </span>
               <div className="flex items-center gap-2 w-full sm:flex-1 sm:max-w-[240px]">
@@ -186,16 +186,16 @@ export function ExchangeRateModal({
                   min="0.01"
                   value={usdRubStr}
                   onChange={(e) => handleUsdRubChange(e.target.value)}
-                  className="w-full min-h-[40px] rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-sm font-semibold text-[#16181A] tabular-nums focus:outline-none focus:border-[#181A1D]"
+                  className="w-full min-h-[40px] rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-sm font-semibold text-[#0F1113] tabular-nums focus:outline-none focus:border-[#181A1D]"
                 />
-                <span className="text-xs text-[#52575C] w-14 shrink-0">
+                <span className="text-xs text-[#3A4046] font-medium w-14 shrink-0">
                   ₽ (RUB)
                 </span>
               </div>
             </label>
 
             <label className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-3 text-sm">
-              <span className="font-medium text-[#16181A] whitespace-nowrap">
+              <span className="font-medium text-[#0F1113] whitespace-nowrap">
                 1 RUB =
               </span>
               <div className="flex items-center gap-2 w-full sm:flex-1 sm:max-w-[240px]">
@@ -208,9 +208,9 @@ export function ExchangeRateModal({
                     setRubKztStr(e.target.value);
                     setError(null);
                   }}
-                  className="w-full min-h-[40px] rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-sm font-semibold text-[#16181A] tabular-nums focus:outline-none focus:border-[#181A1D]"
+                  className="w-full min-h-[40px] rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-sm font-semibold text-[#0F1113] tabular-nums focus:outline-none focus:border-[#181A1D]"
                 />
-                <span className="text-xs text-[#52575C] w-14 shrink-0">
+                <span className="text-xs text-[#3A4046] font-medium w-14 shrink-0">
                   ₸ (KZT)
                 </span>
               </div>
@@ -228,10 +228,10 @@ export function ExchangeRateModal({
               type="button"
               onClick={() => void onSyncOfficial()}
               disabled={syncing}
-              className="w-full sm:w-auto min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium bg-white border border-[#D5CFC5] text-[#16181A] rounded-lg hover:bg-[#F6F4EF] transition-colors disabled:opacity-60"
+              className="w-full sm:w-auto min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium bg-white border border-[#D5CFC5] text-[#0F1113] rounded-lg hover:bg-[#F6F4EF] transition-colors disabled:opacity-60"
             >
               <RefreshCw
-                className={`w-3.5 h-3.5 text-[#9A6F1D] ${
+                className={`w-3.5 h-3.5 text-[#855C12] ${
                   syncing ? 'animate-spin' : ''
                 }`}
               />
@@ -244,7 +244,7 @@ export function ExchangeRateModal({
               <button
                 type="button"
                 onClick={onResetOfficial}
-                className="w-full sm:w-auto min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium bg-white border border-[#D5CFC5] text-[#16181A] rounded-lg hover:bg-[#F6F4EF] transition-colors"
+                className="w-full sm:w-auto min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium bg-white border border-[#D5CFC5] text-[#0F1113] rounded-lg hover:bg-[#F6F4EF] transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Сбросить к официальному</span>

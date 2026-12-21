@@ -106,9 +106,9 @@ const SCORE_LEVELS = [
     description:
       'Дорогие программы пока рано — сначала лучше упростить правила работы, сделать единые шаблоны и собрать данные в одном месте.',
     Icon: AlertTriangle,
-    boxClass: 'bg-[#C89B3C]/[0.1] border-[#9A6F1D]/30',
-    titleClass: 'text-[#9A6F1D]',
-    badgeClass: 'bg-[#9A6F1D]/12 text-[#9A6F1D] border-[#9A6F1D]/30',
+    boxClass: 'bg-[#C89B3C]/[0.1] border-[#855C12]/35',
+    titleClass: 'text-[#855C12]',
+    badgeClass: 'bg-[#855C12]/12 text-[#855C12] border-[#855C12]/35',
   },
   {
     range: '0–49 баллов',
@@ -128,7 +128,7 @@ const EXPORT_FILES = [
     description:
       'Подробный документ с ответами анкеты, схемой работы, расчётами и советами. Удобно читать, править и обсуждать на совещании.',
     Icon: FileText,
-    iconColor: 'text-[#181A1D]',
+    iconColor: 'text-[#0F1113]',
   },
   {
     title: 'Excel (.xlsx) — Таблица с расчётами.',
@@ -142,7 +142,7 @@ const EXPORT_FILES = [
     description:
       'Несколько аккуратных слайдов с главным выводом — удобно показать директору или собственнику за 5 минут.',
     Icon: Presentation,
-    iconColor: 'text-[#9A6F1D]',
+    iconColor: 'text-[#855C12]',
   },
   {
     title: 'PDF (.pdf) — Готовый файл для отправки.',
@@ -156,7 +156,7 @@ const EXPORT_FILES = [
 const HELPFUL_TIPS = [
   {
     title: 'Размер текста:',
-    text: 'если мелко или вы показываете экран на телевизоре — переключите A / A+ / A++ в верхней панели.',
+    text: 'если мелко или вы показываете экран на телевизоре — нажимайте «+» или «−» рядом с буквой «A» в верхней панели.',
     Icon: Type,
   },
   {
@@ -181,14 +181,14 @@ export function GuideTab({ onNavigateTab }: GuideTabProps) {
     <div className="space-y-5 sm:space-y-6">
       {/* Page Header */}
       <div className="min-w-0">
-        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9A6F1D]">
+        <div className="inline-flex items-center gap-1.5 fs-body font-semibold text-[#855C12]">
           <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span>07. Руководство пользователя</span>
         </div>
-        <h1 className="mt-1 text-lg sm:text-2xl font-semibold text-[#16181A] tracking-tight">
+        <h1 className="mt-1 fs-h1 font-semibold text-[#0F1113] tracking-tight">
           Как пользоваться терминалом
         </h1>
-        <p className="mt-1.5 text-xs sm:text-sm text-[#52575C] leading-relaxed max-w-4xl">
+        <p className="mt-1.5 fs-body text-[#3A4046] leading-relaxed max-w-4xl">
           Короткое и простое руководство — без сложных слов. Поможет за 10 минут
           понять, где ваша компания теряет время и деньги, и получить готовый план
           улучшений.
@@ -197,24 +197,24 @@ export function GuideTab({ onNavigateTab }: GuideTabProps) {
 
       {/* Card 1: Purpose */}
       <section className="bg-white border border-[#E2DDD4] rounded-[10px] p-4 sm:p-5 lg:p-6 space-y-3 print-break-inside-avoid">
-        <h2 className="text-base font-semibold text-[#16181A]">
-          <span className="text-[#9A6F1D] tabular-nums mr-1.5">01.</span>
+        <h2 className="fs-h2 font-semibold text-[#0F1113]">
+          <span className="text-[#855C12] tabular-nums mr-1.5">01.</span>
           Для чего этот терминал и какие задачи решает
         </h2>
-        <p className="text-xs sm:text-sm text-[#52575C] leading-relaxed">
+        <p className="fs-body text-[#1F2429] leading-relaxed">
           В каждой компании сотрудники тратят часы на однотипную работу:
           перепечатывают заявки из мессенджеров, сверяют накладные, ищут товары в
           таблицах, вручную собирают отчёты.
         </p>
         <div className="rounded-lg border border-[#EFECE5] bg-[#FCFBFA] p-3.5 sm:p-4 space-y-2">
-          <div className="text-xs sm:text-sm text-[#16181A]">
+          <div className="fs-body text-[#0F1113]">
             Этот терминал помогает{' '}
             <strong className="font-semibold">
               увидеть реальную картину в цифрах
             </strong>
             :
           </div>
-          <ul className="space-y-1.5 text-xs sm:text-sm text-[#52575C] leading-relaxed list-disc pl-5">
+          <ul className="space-y-1.5 fs-body text-[#1F2429] leading-relaxed list-disc pl-5">
             <li>на каких именно шагах теряется больше всего времени и денег;</li>
             <li>сколько это обходится компании каждый месяц и за год;</li>
             <li>
@@ -224,18 +224,18 @@ export function GuideTab({ onNavigateTab }: GuideTabProps) {
             <li>когда улучшения окупятся и есть ли в них вообще смысл.</li>
           </ul>
         </div>
-        <p className="text-xs sm:text-sm text-[#16181A] leading-relaxed">
+        <p className="fs-body text-[#1F2429] leading-relaxed">
           В конце вы получаете{' '}
-          <strong className="font-semibold">готовый отчёт</strong>, который можно
-          сразу показать руководителю, бухгалтеру или коллегам.
+          <strong className="font-semibold text-[#0F1113]">готовый отчёт</strong>, который
+          можно сразу показать руководителю, бухгалтеру или коллегам.
         </p>
       </section>
 
       {/* Card 2: Step-by-step route */}
       <section className="bg-white border border-[#E2DDD4] rounded-[10px] p-4 sm:p-5 lg:p-6 space-y-4">
         <div className="border-b border-[#E5E2DC] pb-3">
-          <h2 className="text-base font-semibold text-[#16181A]">
-            <span className="text-[#9A6F1D] tabular-nums mr-1.5">02.</span>
+          <h2 className="fs-h2 font-semibold text-[#0F1113]">
+            <span className="text-[#855C12] tabular-nums mr-1.5">02.</span>
             Как работать шаг за шагом (простой маршрут)
           </h2>
         </div>
@@ -249,20 +249,20 @@ export function GuideTab({ onNavigateTab }: GuideTabProps) {
               >
                 <div className="space-y-2">
                   <div className="flex items-start gap-2.5">
-                    <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-[#181A1D] text-[#C89B3C] text-xs font-semibold tabular-nums shrink-0 mt-0.5">
+                    <span className="inline-flex items-center justify-center min-w-[1.6em] h-[1.6em] px-1 rounded-md bg-[#181A1D] text-[#C89B3C] fs-body font-semibold tabular-nums shrink-0 mt-0.5">
                       {num}
                     </span>
                     <div className="flex items-start gap-2 min-w-0 flex-1">
                       <Icon
-                        className="w-4 h-4 text-[#9A6F1D] shrink-0 mt-1"
+                        className="w-4 h-4 text-[#855C12] shrink-0 mt-1"
                         aria-hidden="true"
                       />
-                      <h3 className="text-sm font-semibold text-[#16181A] leading-snug">
+                      <h3 className="fs-h2 font-semibold text-[#0F1113] leading-snug">
                         {title}
                       </h3>
                     </div>
                   </div>
-                  <p className="text-xs sm:text-[13px] text-[#52575C] leading-relaxed pl-8">
+                  <p className="fs-body text-[#1F2429] leading-relaxed pl-8">
                     {description}
                   </p>
                 </div>
@@ -272,7 +272,7 @@ export function GuideTab({ onNavigateTab }: GuideTabProps) {
                     <button
                       type="button"
                       onClick={() => onNavigateTab(targetTab)}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9A6F1D] hover:text-[#7C5814] hover:underline transition-colors"
+                      className="inline-flex items-center gap-1.5 fs-body font-semibold text-[#855C12] hover:text-[#6B490D] hover:underline transition-colors"
                     >
                       <span>{actionLabel}</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -288,8 +288,8 @@ export function GuideTab({ onNavigateTab }: GuideTabProps) {
       {/* Card 3: Color ratings */}
       <section className="bg-white border border-[#E2DDD4] rounded-[10px] p-4 sm:p-5 lg:p-6 space-y-4 print-break-inside-avoid">
         <div className="border-b border-[#E5E2DC] pb-3">
-          <h2 className="text-base font-semibold text-[#16181A]">
-            <span className="text-[#9A6F1D] tabular-nums mr-1.5">03.</span>
+          <h2 className="fs-h2 font-semibold text-[#0F1113]">
+            <span className="text-[#855C12] tabular-nums mr-1.5">03.</span>
             Что означают цвета оценки
           </h2>
         </div>
@@ -311,16 +311,16 @@ export function GuideTab({ onNavigateTab }: GuideTabProps) {
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold tabular-nums ${badgeClass}`}
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 fs-body font-semibold tabular-nums ${badgeClass}`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>{range}</span>
                   </span>
                 </div>
-                <h3 className={`text-sm font-semibold leading-snug ${titleClass}`}>
+                <h3 className={`fs-h2 font-semibold leading-snug ${titleClass}`}>
                   {title}
                 </h3>
-                <p className="text-xs sm:text-[13px] text-[#16181A]/85 leading-relaxed">
+                <p className="fs-body text-[#1F2429] leading-relaxed">
                   {description}
                 </p>
               </div>
@@ -332,8 +332,8 @@ export function GuideTab({ onNavigateTab }: GuideTabProps) {
       {/* Card 4: Which file to download (2x2) */}
       <section className="bg-white border border-[#E2DDD4] rounded-[10px] p-4 sm:p-5 lg:p-6 space-y-4 print-break-inside-avoid">
         <div className="border-b border-[#E5E2DC] pb-3">
-          <h2 className="text-base font-semibold text-[#16181A]">
-            <span className="text-[#9A6F1D] tabular-nums mr-1.5">04.</span>
+          <h2 className="fs-h2 font-semibold text-[#0F1113]">
+            <span className="text-[#855C12] tabular-nums mr-1.5">04.</span>
             Какой файл скачать и кому его показать
           </h2>
         </div>
@@ -349,11 +349,11 @@ export function GuideTab({ onNavigateTab }: GuideTabProps) {
                   className={`w-4 h-4 shrink-0 mt-0.5 ${iconColor}`}
                   aria-hidden="true"
                 />
-                <h3 className="text-sm font-semibold text-[#16181A] leading-snug">
+                <h3 className="fs-h2 font-semibold text-[#0F1113] leading-snug">
                   {title}
                 </h3>
               </div>
-              <p className="text-xs sm:text-[13px] text-[#52575C] leading-relaxed pl-6">
+              <p className="fs-body text-[#1F2429] leading-relaxed pl-6">
                 {description}
               </p>
             </div>
@@ -364,8 +364,8 @@ export function GuideTab({ onNavigateTab }: GuideTabProps) {
       {/* Card 5: Tips & Data Safety */}
       <section className="bg-white border border-[#E2DDD4] rounded-[10px] p-4 sm:p-5 lg:p-6 space-y-4 print-break-inside-avoid">
         <div className="border-b border-[#E5E2DC] pb-3">
-          <h2 className="text-base font-semibold text-[#16181A]">
-            <span className="text-[#9A6F1D] tabular-nums mr-1.5">05.</span>
+          <h2 className="fs-h2 font-semibold text-[#0F1113]">
+            <span className="text-[#855C12] tabular-nums mr-1.5">05.</span>
             Удобные мелочи и безопасность
           </h2>
         </div>
@@ -377,11 +377,11 @@ export function GuideTab({ onNavigateTab }: GuideTabProps) {
               className="rounded-lg border border-[#EFECE5] bg-[#FCFBFA] p-3.5 flex items-start gap-2.5"
             >
               <Icon
-                className="w-4 h-4 text-[#9A6F1D] shrink-0 mt-0.5"
+                className="w-4 h-4 text-[#855C12] shrink-0 mt-0.5"
                 aria-hidden="true"
               />
-              <div className="text-xs sm:text-[13px] text-[#52575C] leading-relaxed">
-                <strong className="font-semibold text-[#16181A]">{title}</strong>{' '}
+              <div className="fs-body text-[#1F2429] leading-relaxed">
+                <strong className="font-semibold text-[#0F1113]">{title}</strong>{' '}
                 {text}
               </div>
             </div>
@@ -392,7 +392,7 @@ export function GuideTab({ onNavigateTab }: GuideTabProps) {
           <button
             type="button"
             onClick={() => onNavigateTab('brief')}
-            className="w-full sm:w-auto min-h-[42px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium bg-[#181A1D] text-white rounded-lg hover:bg-[#2B2F35] transition-colors whitespace-nowrap"
+            className="w-full sm:w-auto min-h-[42px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-4 py-2 fs-body font-medium bg-[#181A1D] text-white rounded-lg hover:bg-[#2B2F35] transition-colors whitespace-nowrap"
           >
             <span>Перейти к диагностике</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#C89B3C]" />
@@ -400,9 +400,9 @@ export function GuideTab({ onNavigateTab }: GuideTabProps) {
           <button
             type="button"
             onClick={() => onNavigateTab('overview')}
-            className="w-full sm:w-auto min-h-[42px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium bg-white border border-[#D5CFC5] text-[#16181A] rounded-lg hover:bg-[#F6F4EF] transition-colors whitespace-nowrap"
+            className="w-full sm:w-auto min-h-[42px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-4 py-2 fs-body font-medium bg-white border border-[#D5CFC5] text-[#0F1113] rounded-lg hover:bg-[#F6F4EF] transition-colors whitespace-nowrap"
           >
-            <Calculator className="w-3.5 h-3.5 text-[#9A6F1D]" />
+            <Calculator className="w-3.5 h-3.5 text-[#855C12]" />
             <span>Посмотреть пример расчёта</span>
           </button>
         </div>
