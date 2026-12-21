@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+:root {
+  --ui-font-scale: 1;
+}
+
+@layer base {
+  html {
+    font-size: calc(16px * var(--ui-font-scale, 1));
+    overflow-x: clip;
+  }
+
+  html,
+  body {
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #F6F4EF;
+    color: #16181A;
+    overflow-x: clip;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono-tabular {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Prevent mobile Safari/Chrome auto-zoom on input focus (<768px) */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    font-size: max(16px, 1rem) !important;
+  }
+}
+
+/* Textured dark graphite sidebar background */
+.ibs-sidebar-textured {
+  background-color: #141619;
+  background-image:
+    linear-gradient(rgba(10, 11, 13, 0.25), rgba(10, 11, 13, 0.25)),
+    url("/assets/aistudio/Screenshot_3_e023ff92.png");
+  background-repeat: repeat;
+  background-size: 360px auto;
+  background-position: top left;
+}
+
+.ibs-sidebar-glass {
+  background-color: rgba(24, 27, 31, 0.82);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  border-color: #3D4248;
+}
+
+/* Touch-friendly range slider styling matching IBS Terminal palette */
+input[type="range"].ibs-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 36px;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+input[type="range"].ibs-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #E2DDD4;
+}
+
+input[type="range"].ibs-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #181A1D;
+  border: 2px solid #C89B3C;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].ibs-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].ibs-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #E2DDD4;
+}
+
+input[type="range"].ibs-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #181A1D;
+  border: 2px solid #C89B3C;
+  cursor: pointer;
+}
+
+@media (max-width: 1023px) {
+  input[type="range"].ibs-slider {
+    height: 44px;
+  }
+
+  input[type="range"].ibs-slider::-webkit-slider-runnable-track {
+    height: 8px;
+  }
+
+  input[type="range"].ibs-slider::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+    margin-top: -8px;
+  }
+
+  input[type="range"].ibs-slider::-moz-range-track {
+    height: 8px;
+  }
+
+  input[type="range"].ibs-slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Print / PDF layout */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 12mm;
+  }
+
+  html {
+    font-size: 16px !important;
+  }
+
+  body {
+    background-color: #FFFFFF !important;
+    color: #16181A !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+}

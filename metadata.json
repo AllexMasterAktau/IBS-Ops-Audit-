@@ -1,0 +1,6 @@
+{
+  "name": "AI Presale & Process Audit Studio",
+  "description": "Рабочий пульт для ИТ-интеграторов и бизнес-аналитиков: аудит процессов, квалификация ИИ-лидов, расчёт ROI и экспорт в Office.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
