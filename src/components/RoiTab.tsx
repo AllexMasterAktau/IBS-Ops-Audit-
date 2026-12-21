@@ -352,37 +352,37 @@ export function RoiTab({
           </div>
 
           <div className="space-y-2.5 text-sm">
-            <div className="flex justify-between gap-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
               <span className="text-[#52575C]">Текущие потери в часах:</span>
               <span className="font-medium tabular-nums">
                 {formatSpaceNumber(metrics.currentHoursPerMonth, 1)} ч/мес
               </span>
             </div>
-            <div className="flex justify-between gap-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
               <span className="text-[#52575C]">Стоимость рутины (потери):</span>
               <span className="font-medium text-[#B42318] tabular-nums">
                 {formatMoneyFromKzt(metrics.currentCostPerMonthKzt, currency, customRates)}
               </span>
             </div>
-            <div className="flex justify-between gap-2 pt-2 border-t border-[#EFECE5]">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 pt-2 border-t border-[#EFECE5]">
               <span className="text-[#52575C]">Потенциал высвобождения:</span>
               <span className="font-semibold text-[#16181A] tabular-nums">
                 {formatSpaceNumber(metrics.savedHoursPerMonth, 1)} ч/мес
               </span>
             </div>
-            <div className="flex justify-between gap-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
               <span className="text-[#52575C]">Валовая экономия / мес:</span>
               <span className="font-medium tabular-nums">
                 {formatMoneyFromKzt(metrics.grossSavingsPerMonthKzt, currency, customRates)}
               </span>
             </div>
-            <div className="flex justify-between gap-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
               <span className="text-[#52575C]">Минус поддержка / мес:</span>
               <span className="font-medium text-[#52575C] tabular-nums">
                 −{formatMoneyFromKzt(roiInputs.monthlySupportCostKzt, currency, customRates)}
               </span>
             </div>
-            <div className="flex justify-between gap-2 pt-2 border-t border-[#E5E2DC] text-base">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 pt-2 border-t border-[#E5E2DC] text-base">
               <span className="font-semibold text-[#16181A]">Чистая экономия / мес:</span>
               <span
                 className={`font-semibold tabular-nums ${
@@ -394,13 +394,13 @@ export function RoiTab({
                 {formatMoneyFromKzt(metrics.netEffectPerMonthKzt, currency, customRates)}
               </span>
             </div>
-            <div className="flex justify-between gap-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
               <span className="text-[#52575C]">Годовой чистый эффект (до затрат на запуск):</span>
               <span className="font-medium tabular-nums">
                 {formatMoneyFromKzt(metrics.annualNetEffectKzt, currency, customRates)}
               </span>
             </div>
-            <div className="flex justify-between gap-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
               <span className="text-[#52575C]">Окупаемость улучшений:</span>
               <span
                 className={`font-semibold tabular-nums ${
@@ -410,7 +410,7 @@ export function RoiTab({
                 {formatPayback(metrics.paybackMonths)}
               </span>
             </div>
-            <div className="flex justify-between gap-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
               <span className="text-[#52575C]">ROI за 12 месяцев:</span>
               <span className="font-semibold tabular-nums">
                 {formatRoiPct(metrics.roi12MonthsPct)}
@@ -448,7 +448,7 @@ export function RoiTab({
                 key={crit.key}
                 className="rounded-lg border border-[#EFECE5] bg-[#FCFBFA] p-3.5 space-y-2"
               >
-                <div className="flex items-center justify-between gap-2 text-xs">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
                   <span className="font-semibold text-[#16181A]">
                     {crit.title}
                   </span>

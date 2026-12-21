@@ -15,6 +15,7 @@ import {
   OptimizationTierType,
   SuccessCriterion,
 } from '../types/audit';
+import { AutoTextarea } from './AutoTextarea';
 
 interface PassportTabProps {
   passport: AgentPassport;
@@ -225,36 +226,35 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
-                <label className="block lg:col-span-2">
+                <label className="block lg:col-span-2 min-w-0">
                   <span className="block text-xs font-medium text-[#52575C] mb-1">
                     Мера / инициатива
                   </span>
-                  <input
-                    type="text"
+                  <AutoTextarea
                     value={tier.title}
                     onChange={(e) => updateTier(tier.id, { title: e.target.value })}
                     className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-sm font-medium text-[#16181A] focus:outline-none focus:border-[#181A1D]"
                   />
                 </label>
 
-                <label className="block">
+                <label className="block min-w-0">
                   <span className="block text-xs font-medium text-[#52575C] mb-1">
                     Цель
                   </span>
-                  <textarea
-                    rows={2}
+                  <AutoTextarea
+                    minRows={2}
                     value={tier.goal}
                     onChange={(e) => updateTier(tier.id, { goal: e.target.value })}
                     className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-xs text-[#16181A] focus:outline-none focus:border-[#181A1D]"
                   />
                 </label>
 
-                <label className="block">
+                <label className="block min-w-0">
                   <span className="block text-xs font-medium text-[#52575C] mb-1">
                     Границы применения
                   </span>
-                  <textarea
-                    rows={2}
+                  <AutoTextarea
+                    minRows={2}
                     value={tier.scope}
                     onChange={(e) => updateTier(tier.id, { scope: e.target.value })}
                     className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-xs text-[#16181A] focus:outline-none focus:border-[#181A1D]"
@@ -263,34 +263,31 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <label className="block">
+                <label className="block min-w-0">
                   <span className="block text-xs font-medium text-[#52575C] mb-1">
                     Ответственный
                   </span>
-                  <input
-                    type="text"
+                  <AutoTextarea
                     value={tier.owner}
                     onChange={(e) => updateTier(tier.id, { owner: e.target.value })}
                     className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-xs text-[#16181A] focus:outline-none focus:border-[#181A1D]"
                   />
                 </label>
-                <label className="block">
+                <label className="block min-w-0">
                   <span className="block text-xs font-medium text-[#52575C] mb-1">
                     Ориентир по сроку
                   </span>
-                  <input
-                    type="text"
+                  <AutoTextarea
                     value={tier.timeline}
                     onChange={(e) => updateTier(tier.id, { timeline: e.target.value })}
                     className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-1.5 text-xs text-[#16181A] tabular-nums focus:outline-none focus:border-[#181A1D]"
                   />
                 </label>
-                <label className="block">
+                <label className="block min-w-0">
                   <span className="block text-xs font-medium text-[#52575C] mb-1">
                     Ожидаемый эффект
                   </span>
-                  <input
-                    type="text"
+                  <AutoTextarea
                     value={tier.expectedEffect}
                     onChange={(e) =>
                       updateTier(tier.id, { expectedEffect: e.target.value })
@@ -306,24 +303,23 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
 
       {/* Name & Goal of Target Solution */}
       <div className="bg-white border border-[#E2DDD4] rounded-[10px] p-4 sm:p-5 space-y-4">
-        <label className="block">
+        <label className="block min-w-0">
           <span className="block text-xs font-semibold text-[#9A6F1D] mb-1.5">
             Целевое решение оптимизации (итоговый контур)
           </span>
-          <input
-            type="text"
+          <AutoTextarea
             value={passport.pilotName}
             onChange={(e) => updateField('pilotName', e.target.value)}
             className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-sm font-medium text-[#16181A] focus:outline-none focus:border-[#181A1D]"
           />
         </label>
 
-        <label className="block">
+        <label className="block min-w-0">
           <span className="block text-xs font-semibold text-[#9A6F1D] mb-1.5">
             Ключевая цель оптимизации процесса
           </span>
-          <textarea
-            rows={2}
+          <AutoTextarea
+            minRows={2}
             value={passport.goal}
             onChange={(e) => updateField('goal', e.target.value)}
             className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-sm text-[#16181A] focus:outline-none focus:border-[#181A1D]"
@@ -458,13 +454,13 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
             {passport.inputFormats.map((fmt, idx) => (
               <span
                 key={idx}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#D5CFC5] bg-[#F6F4EF] px-2.5 py-1 text-xs text-[#16181A]"
+                className="inline-flex items-center gap-1.5 max-w-full rounded-md border border-[#D5CFC5] bg-[#F6F4EF] px-2.5 py-1 text-xs text-[#16181A]"
               >
-                <span>{fmt}</span>
+                <span className="break-words whitespace-normal">{fmt}</span>
                 <button
                   type="button"
                   onClick={() => removeListItem('inputFormats', idx)}
-                  className="no-print text-[#52575C] hover:text-[#B42318]"
+                  className="no-print text-[#52575C] hover:text-[#B42318] shrink-0"
                   aria-label={`Удалить формат ${fmt}`}
                 >
                   <X className="w-3 h-3" />
@@ -495,26 +491,26 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2 border-t border-[#E5E2DC]">
-          <label className="block">
+          <label className="block min-w-0">
             <span className="block text-xs font-semibold text-[#9A6F1D] mb-1.5">
               Ожидаемый результат на выходе
             </span>
-            <textarea
-              rows={3}
+            <AutoTextarea
+              minRows={2}
               value={passport.outputFormat}
               onChange={(e) => updateField('outputFormat', e.target.value)}
-              className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-xs text-[#16181A]"
+              className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-xs text-[#16181A] focus:outline-none focus:border-[#181A1D]"
             />
           </label>
-          <label className="block">
+          <label className="block min-w-0">
             <span className="block text-xs font-semibold text-[#9A6F1D] mb-1.5">
               Роль сотрудника и точка контроля (Human-in-the-loop)
             </span>
-            <textarea
-              rows={3}
+            <AutoTextarea
+              minRows={2}
               value={passport.humanInTheLoop}
               onChange={(e) => updateField('humanInTheLoop', e.target.value)}
-              className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-xs text-[#16181A]"
+              className="w-full rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-xs text-[#16181A] focus:outline-none focus:border-[#181A1D]"
             />
           </label>
         </div>
@@ -542,19 +538,19 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] text-left border-collapse text-xs">
+          <table className="w-full min-w-[680px] text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-[#E5E2DC] text-[#52575C]">
                 <th className="py-2 pr-3 font-medium">Готово</th>
-                <th className="py-2 pr-3 font-medium">Система</th>
-                <th className="py-2 pr-3 font-medium">Класс</th>
-                <th className="py-2 pr-3 font-medium">Техническое примечание</th>
+                <th className="py-2 pr-3 font-medium min-w-[160px]">Система</th>
+                <th className="py-2 pr-3 font-medium min-w-[120px]">Класс</th>
+                <th className="py-2 pr-3 font-medium min-w-[240px]">Техническое примечание</th>
                 <th className="py-2 w-8 no-print"></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#EFECE5]">
               {passport.integrations.map((item) => (
-                <tr key={item.id} className="hover:bg-[#FCFBFA]">
+                <tr key={item.id} className="align-top hover:bg-[#FCFBFA]">
                   <td className="py-2.5 pr-3">
                     <input
                       type="checkbox"
@@ -567,33 +563,30 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
                     />
                   </td>
                   <td className="py-2 pr-3">
-                    <input
-                      type="text"
+                    <AutoTextarea
                       value={item.name}
                       onChange={(e) =>
                         updateIntegration(item.id, { name: e.target.value })
                       }
-                      className="w-full min-w-[150px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] bg-transparent px-1.5 py-1 font-medium text-[#16181A]"
+                      className="w-full min-w-[160px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 font-medium text-[#16181A]"
                     />
                   </td>
                   <td className="py-2 pr-3">
-                    <input
-                      type="text"
+                    <AutoTextarea
                       value={item.systemType}
                       onChange={(e) =>
                         updateIntegration(item.id, { systemType: e.target.value })
                       }
-                      className="w-full min-w-[110px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] bg-transparent px-1.5 py-1 text-[#52575C]"
+                      className="w-full min-w-[120px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 text-[#52575C]"
                     />
                   </td>
                   <td className="py-2 pr-3">
-                    <input
-                      type="text"
+                    <AutoTextarea
                       value={item.notes}
                       onChange={(e) =>
                         updateIntegration(item.id, { notes: e.target.value })
                       }
-                      className="w-full min-w-[220px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] bg-transparent px-1.5 py-1 text-[#52575C]"
+                      className="w-full min-w-[240px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 text-[#52575C]"
                     />
                   </td>
                   <td className="py-2 text-right no-print">
@@ -635,48 +628,45 @@ export function PassportTab({ passport, onChange }: PassportTabProps) {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[620px] text-left border-collapse text-xs">
+          <table className="w-full min-w-[660px] text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-[#E5E2DC] text-[#52575C]">
-                <th className="py-2 pr-3 font-medium">Метрика</th>
-                <th className="py-2 pr-3 font-medium">Целевое значение</th>
-                <th className="py-2 pr-3 font-medium">Способ проверки</th>
+                <th className="py-2 pr-3 font-medium min-w-[210px]">Метрика</th>
+                <th className="py-2 pr-3 font-medium min-w-[160px]">Целевое значение</th>
+                <th className="py-2 pr-3 font-medium min-w-[200px]">Способ проверки</th>
                 <th className="py-2 w-8 no-print"></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#EFECE5]">
               {passport.successCriteria.map((c) => (
-                <tr key={c.id} className="hover:bg-[#FCFBFA]">
+                <tr key={c.id} className="align-top hover:bg-[#FCFBFA]">
                   <td className="py-2 pr-3">
-                    <input
-                      type="text"
+                    <AutoTextarea
                       value={c.metric}
                       onChange={(e) =>
                         updateCriterion(c.id, { metric: e.target.value })
                       }
-                      className="w-full min-w-[200px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] bg-transparent px-1.5 py-1 font-medium text-[#16181A]"
+                      className="w-full min-w-[210px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 font-medium text-[#16181A]"
                     />
                   </td>
                   <td className="py-2 pr-3">
-                    <input
-                      type="text"
+                    <AutoTextarea
                       value={c.target}
                       onChange={(e) =>
                         updateCriterion(c.id, { target: e.target.value })
                       }
-                      className="w-full min-w-[150px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] bg-transparent px-1.5 py-1 font-semibold text-[#047857] tabular-nums"
+                      className="w-full min-w-[160px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 font-semibold text-[#047857] tabular-nums"
                     />
                   </td>
                   <td className="py-2 pr-3">
-                    <input
-                      type="text"
+                    <AutoTextarea
                       value={c.verificationMethod}
                       onChange={(e) =>
                         updateCriterion(c.id, {
                           verificationMethod: e.target.value,
                         })
                       }
-                      className="w-full min-w-[180px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] bg-transparent px-1.5 py-1 text-[#52575C]"
+                      className="w-full min-w-[200px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 text-[#52575C]"
                     />
                   </td>
                   <td className="py-2 text-right no-print">

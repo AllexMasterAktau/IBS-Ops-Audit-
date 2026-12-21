@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ClipboardCheck, Eraser, Plus, Trash2 } from 'lucide-react';
 import { getBriefMetaPlaceholders } from '../data/presets';
 import { AuditCaseState, BriefBlock, BriefQuestion } from '../types/audit';
+import { AutoTextarea } from './AutoTextarea';
 
 interface BriefTabProps {
   audit: AuditCaseState;
@@ -121,32 +122,30 @@ export function BriefTab({
         <h2 className="text-sm font-semibold text-[#9A6F1D] mb-3">
           Профиль диагностируемого процесса
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <label className="block">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+          <label className="block min-w-0">
             <span className="block text-xs font-medium text-[#52575C] mb-1">
               Компания / Подразделение
             </span>
-            <input
-              type="text"
+            <AutoTextarea
               value={audit.clientCompany}
               placeholder={metaPlaceholders.clientCompany}
               onChange={(e) => onUpdateMeta('clientCompany', e.target.value)}
               className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-base sm:text-sm text-[#16181A] placeholder:text-[#52575C]/55 placeholder:italic placeholder:font-normal focus:outline-none focus:border-[#181A1D]"
             />
           </label>
-          <label className="block">
+          <label className="block min-w-0">
             <span className="block text-xs font-medium text-[#52575C] mb-1">
               Название рутинного процесса
             </span>
-            <input
-              type="text"
+            <AutoTextarea
               value={audit.caseTitle}
               placeholder={metaPlaceholders.caseTitle}
               onChange={(e) => onUpdateMeta('caseTitle', e.target.value)}
               className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-base sm:text-sm text-[#16181A] placeholder:text-[#52575C]/55 placeholder:italic placeholder:font-normal focus:outline-none focus:border-[#181A1D]"
             />
           </label>
-          <label className="block">
+          <label className="block min-w-0">
             <span className="block text-xs font-medium text-[#52575C] mb-1">
               Дата диагностики
             </span>
@@ -161,12 +160,11 @@ export function BriefTab({
 
         {audit.industryKey === 'custom' && (
           <div className="mt-4 pt-4 border-t border-[#E5E2DC]">
-            <label className="block max-w-md">
+            <label className="block max-w-md min-w-0">
               <span className="block text-xs font-medium text-[#52575C] mb-1">
                 Название вашей отрасли
               </span>
-              <input
-                type="text"
+              <AutoTextarea
                 value={audit.customIndustryName}
                 onChange={(e) => onUpdateMeta('customIndustryName', e.target.value)}
                 placeholder={metaPlaceholders.customIndustryName}
@@ -184,7 +182,7 @@ export function BriefTab({
             key={block}
             type="button"
             onClick={() => setActiveBlock(block)}
-            className={`min-h-[38px] sm:min-h-0 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+            className={`min-h-[38px] sm:min-h-0 px-3 py-1.5 text-xs font-medium rounded-md transition-colors text-left leading-snug ${
               activeBlock === block
                 ? 'bg-[#181A1D] text-white'
                 : 'text-[#52575C] hover:text-[#16181A]'
@@ -248,9 +246,8 @@ export function BriefTab({
                       </div>
 
                       {q.type === 'text' && (
-                        <input
+                        <AutoTextarea
                           id={`brief-${q.id}`}
-                          type="text"
                           value={typeof q.value === 'string' ? q.value : ''}
                           placeholder={q.placeholder ?? 'Введите ответ...'}
                           onChange={(e) => onUpdateQuestion(q.id, e.target.value)}
@@ -276,9 +273,9 @@ export function BriefTab({
                       )}
 
                       {q.type === 'textarea' && (
-                        <textarea
+                        <AutoTextarea
                           id={`brief-${q.id}`}
-                          rows={3}
+                          minRows={2}
                           value={typeof q.value === 'string' ? q.value : ''}
                           placeholder={q.placeholder ?? 'Опишите детали...'}
                           onChange={(e) => onUpdateQuestion(q.id, e.target.value)}
@@ -364,12 +361,20 @@ export function BriefTab({
           <span className="block text-xs font-medium text-[#52575C] mb-1">
             Добавить свой вопрос в диагностику
           </span>
-          <input
-            type="text"
+          <AutoTextarea
             value={newQuestionLabel}
             onChange={(e) => setNewQuestionLabel(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                const trimmed = newQuestionLabel.trim();
+                if (!trimmed) return;
+                onAddQuestion(newQuestionBlock, trimmed);
+                setNewQuestionLabel('');
+              }
+            }}
             placeholder="Например: Есть ли сезонность нагрузки по месяцам?"
-            className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-base sm:text-xs text-[#16181A] placeholder:text-[#52575C]/55 placeholder:italic placeholder:font-normal"
+            className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-[#D5CFC5] bg-[#FCFBFA] px-3 py-2 text-base sm:text-xs text-[#16181A] placeholder:text-[#52575C]/55 placeholder:italic placeholder:font-normal focus:outline-none focus:border-[#181A1D]"
           />
         </label>
         <button

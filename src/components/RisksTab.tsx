@@ -1,6 +1,7 @@
 import { Plus, Trash2 } from 'lucide-react';
 import { AssumptionItem, RiskCategory, RiskItem } from '../types/audit';
 import { getRiskLevel } from '../utils/calculations';
+import { AutoTextarea } from './AutoTextarea';
 
 interface RisksTabProps {
   risks: RiskItem[];
@@ -142,16 +143,16 @@ export function RisksTab({
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[860px] text-left border-collapse text-xs">
+          <table className="w-full min-w-[980px] text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-[#E5E2DC] text-[#52575C]">
-                <th className="py-2 pr-3 font-medium min-w-[210px]">Риск</th>
-                <th className="py-2 pr-3 font-medium min-w-[130px]">Категория</th>
+                <th className="py-2 pr-3 font-medium min-w-[220px]">Риск</th>
+                <th className="py-2 pr-3 font-medium min-w-[165px]">Категория</th>
                 <th className="py-2 pr-3 font-medium text-center min-w-[70px]">В (1–5)</th>
                 <th className="py-2 pr-3 font-medium text-center min-w-[70px]">Т (1–5)</th>
                 <th className="py-2 pr-3 font-medium text-center min-w-[115px]">Балл</th>
-                <th className="py-2 pr-3 font-medium min-w-[230px]">Мера снижения риска</th>
-                <th className="py-2 pr-3 font-medium min-w-[140px]">Ответственный</th>
+                <th className="py-2 pr-3 font-medium min-w-[240px]">Мера снижения риска</th>
+                <th className="py-2 pr-3 font-medium min-w-[180px]">Ответственный</th>
                 <th className="py-2 w-8 no-print"></th>
               </tr>
             </thead>
@@ -162,13 +163,13 @@ export function RisksTab({
                 return (
                   <tr key={risk.id} className="align-top hover:bg-[#FCFBFA]">
                     <td className="py-2.5 pr-3">
-                      <textarea
-                        rows={2}
+                      <AutoTextarea
                         value={risk.title}
                         onChange={(e) =>
                           onUpdateRisk(risk.id, { title: e.target.value })
                         }
-                        className="w-full min-w-[200px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] bg-transparent px-1.5 py-1 font-medium text-[#16181A]"
+                        aria-label="Описание риска"
+                        className="w-full min-w-[220px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 font-medium text-[#16181A]"
                       />
                     </td>
                     <td className="py-2.5 pr-3">
@@ -232,23 +233,23 @@ export function RisksTab({
                       </span>
                     </td>
                     <td className="py-2.5 pr-3">
-                      <textarea
-                        rows={2}
+                      <AutoTextarea
                         value={risk.mitigation}
                         onChange={(e) =>
                           onUpdateRisk(risk.id, { mitigation: e.target.value })
                         }
-                        className="w-full min-w-[230px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] bg-transparent px-1.5 py-1 text-[#52575C]"
+                        aria-label="Мера снижения риска"
+                        className="w-full min-w-[240px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 text-[#52575C]"
                       />
                     </td>
                     <td className="py-2.5 pr-3">
-                      <input
-                        type="text"
+                      <AutoTextarea
                         value={risk.owner}
                         onChange={(e) =>
                           onUpdateRisk(risk.id, { owner: e.target.value })
                         }
-                        className="w-full min-w-[130px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] bg-transparent px-1.5 py-1 text-[#16181A]"
+                        aria-label="Ответственный за риск"
+                        className="w-full min-w-[180px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 text-[#16181A]"
                       />
                     </td>
                     <td className="py-2.5 text-right no-print">
@@ -291,46 +292,46 @@ export function RisksTab({
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[660px] text-left border-collapse text-xs">
+          <table className="w-full min-w-[700px] text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-[#E5E2DC] text-[#52575C]">
-                <th className="py-2 pr-3 font-medium min-w-[190px]">Параметр / Допущение</th>
-                <th className="py-2 pr-3 font-medium min-w-[150px]">Принятое значение</th>
+                <th className="py-2 pr-3 font-medium min-w-[200px]">Параметр / Допущение</th>
+                <th className="py-2 pr-3 font-medium min-w-[160px]">Принятое значение</th>
                 <th className="py-2 pr-3 font-medium min-w-[250px]">Обоснование</th>
                 <th className="py-2 w-8 no-print"></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#EFECE5]">
               {assumptions.map((item) => (
-                <tr key={item.id} className="hover:bg-[#FCFBFA]">
+                <tr key={item.id} className="align-top hover:bg-[#FCFBFA]">
                   <td className="py-2 pr-3">
-                    <input
-                      type="text"
+                    <AutoTextarea
                       value={item.label}
                       onChange={(e) =>
                         onUpdateAssumption(item.id, { label: e.target.value })
                       }
-                      className="w-full min-w-[180px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] bg-transparent px-1.5 py-1 font-medium text-[#16181A]"
+                      aria-label="Параметр допущения"
+                      className="w-full min-w-[200px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 font-medium text-[#16181A]"
                     />
                   </td>
                   <td className="py-2 pr-3">
-                    <input
-                      type="text"
+                    <AutoTextarea
                       value={item.value}
                       onChange={(e) =>
                         onUpdateAssumption(item.id, { value: e.target.value })
                       }
-                      className="w-full min-w-[140px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] bg-transparent px-1.5 py-1 font-semibold text-[#9A6F1D] tabular-nums"
+                      aria-label="Принятое значение"
+                      className="w-full min-w-[160px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 font-semibold text-[#9A6F1D] tabular-nums"
                     />
                   </td>
                   <td className="py-2 pr-3">
-                    <input
-                      type="text"
+                    <AutoTextarea
                       value={item.comment}
                       onChange={(e) =>
                         onUpdateAssumption(item.id, { comment: e.target.value })
                       }
-                      className="w-full min-w-[240px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] bg-transparent px-1.5 py-1 text-[#52575C]"
+                      aria-label="Обоснование"
+                      className="w-full min-w-[240px] rounded border border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none bg-transparent px-1.5 py-1 text-[#52575C]"
                     />
                   </td>
                   <td className="py-2 text-right no-print">

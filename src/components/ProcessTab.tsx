@@ -2,10 +2,12 @@ import { ArrowDown, ArrowRight, Link2, Plus, Trash2 } from 'lucide-react';
 import {
   ComputedMetrics,
   CurrencyCode,
+  FontScaleLevel,
   ProcessStep,
   StepTag,
 } from '../types/audit';
 import { formatMoneyFromKzt, formatSpaceNumber } from '../utils/calculations';
+import { AutoTextarea } from './AutoTextarea';
 
 interface ProcessTabProps {
   steps: ProcessStep[];
@@ -14,6 +16,7 @@ interface ProcessTabProps {
   hourlyRateKzt: number;
   currency: CurrencyCode;
   customRates: Partial<Record<CurrencyCode, number>>;
+  fontScale: FontScaleLevel;
   syncProcessToRoi: boolean;
   onToggleSync: (next: boolean) => void;
   onUpdateStep: (id: string, patch: Partial<ProcessStep>) => void;
@@ -50,6 +53,7 @@ export function ProcessTab({
   hourlyRateKzt,
   currency,
   customRates,
+  fontScale,
   syncProcessToRoi,
   onToggleSync,
   onUpdateStep,
@@ -65,6 +69,7 @@ export function ProcessTab({
 
   const safeVol = Math.max(0, volumePerMonth);
   const safeRate = Math.max(0, hourlyRateKzt);
+  const useGridTwoCols = fontScale === '115' || fontScale === '130';
 
   const renderChain = (
     phase: 'as_is' | 'to_be',
@@ -121,8 +126,14 @@ export function ProcessTab({
             Шагов пока нет. Нажмите «Добавить шаг», чтобы построить карту процесса.
           </div>
         ) : (
-          /* Horizontal chain on PC (>=1024px) -> Clean vertical flow with down arrows on Tablet & Smartphone (<1024px) */
-          <div className="flex flex-col lg:flex-row lg:items-stretch lg:overflow-x-auto lg:pb-2 gap-1 lg:gap-1.5">
+          /* Standard font: horizontal chain on PC (>=1024px) & 1-col on <1024px; Enlarged font (A+ / A++): 2x2 grid on PC (>=1024px) & 1-col on <1024px */
+          <div
+            className={
+              useGridTwoCols
+                ? 'grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-stretch'
+                : 'flex flex-col lg:flex-row lg:items-stretch lg:overflow-x-auto lg:pb-2 gap-1 lg:gap-1.5'
+            }
+          >
             {list.map((step, idx) => {
               const tagInfo = TAG_META[step.tag];
               const stepHoursMonth = (Math.max(0, step.minutes) * safeVol) / 60;
@@ -131,33 +142,38 @@ export function ProcessTab({
               return (
                 <div
                   key={step.id}
-                  className="flex flex-col lg:flex-row lg:items-stretch lg:flex-1 lg:min-w-[265px]"
+                  className={
+                    useGridTwoCols
+                      ? 'flex flex-col items-stretch min-w-0'
+                      : 'flex flex-col lg:flex-row lg:items-stretch lg:flex-1 lg:min-w-[265px] min-w-0'
+                  }
                 >
-                  <div className="flex-1 flex flex-col justify-between rounded-lg border border-[#E2DDD4] bg-[#FCFBFA] p-3.5 space-y-2.5 print-break-inside-avoid">
+                  <div className="flex-1 flex flex-col justify-between rounded-lg border border-[#E2DDD4] bg-[#FCFBFA] p-3.5 space-y-2.5 min-w-0 print-break-inside-avoid">
                     <div className="space-y-2.5">
                       <div className="flex flex-wrap items-start justify-between gap-2">
-                        <div className="flex items-start gap-2 flex-1 min-w-[160px]">
+                        <div className="flex items-start gap-2 flex-1 min-w-[175px]">
                           <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-[#181A1D] text-[#C89B3C] text-xs font-semibold tabular-nums shrink-0 mt-0.5">
                             {idx + 1}
                           </span>
-                          <input
-                            type="text"
+                          <AutoTextarea
+                            fontScale={fontScale}
                             value={step.title}
                             onChange={(e) =>
                               onUpdateStep(step.id, { title: e.target.value })
                             }
                             aria-label={`Название шага ${idx + 1}`}
-                            className="flex-1 min-w-0 bg-transparent border-b border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none text-sm font-medium text-[#16181A] py-0.5"
+                            placeholder="Название шага..."
+                            className="flex-1 min-w-0 w-full bg-transparent border-b border-transparent hover:border-[#D5CFC5] focus:border-[#181A1D] focus:outline-none text-sm font-medium text-[#16181A] py-0.5"
                           />
                         </div>
 
-                        <div className="flex items-center gap-1.5 shrink-0">
+                        <div className="flex items-center gap-1.5 shrink-0 max-w-full">
                           <select
                             value={step.tag}
                             onChange={(e) =>
                               onUpdateStep(step.id, { tag: e.target.value as StepTag })
                             }
-                            className={`min-h-[34px] sm:min-h-0 rounded-full border px-2.5 py-0.5 text-xs font-medium focus:outline-none ${tagInfo.badgeClass}`}
+                            className={`max-w-full min-h-[34px] sm:min-h-0 rounded-full border px-2.5 py-0.5 text-xs font-medium focus:outline-none ${tagInfo.badgeClass}`}
                           >
                             <option value="standard">Обычный шаг</option>
                             <option value="bottleneck">Узкое место</option>
@@ -169,7 +185,7 @@ export function ProcessTab({
                             type="button"
                             onClick={() => onDeleteStep(step.id)}
                             title="Удалить шаг"
-                            className="no-print min-w-[36px] min-h-[36px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center p-1 text-[#52575C] hover:text-[#B42318] transition-colors"
+                            className="no-print min-w-[36px] min-h-[36px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center p-1 text-[#52575C] hover:text-[#B42318] transition-colors shrink-0"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -177,7 +193,7 @@ export function ProcessTab({
                       </div>
 
                       {/* Step-level monthly loss/cost strip */}
-                      <div className="rounded-md border border-[#E5E2DC] bg-white px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px] tabular-nums">
+                      <div className="rounded-md border border-[#E5E2DC] bg-white px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px] tabular-nums">
                         <span className="text-[#52575C]">
                           {phase === 'as_is' ? 'Потери шага:' : 'Нагрузка шага:'}
                         </span>
@@ -195,19 +211,20 @@ export function ProcessTab({
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-2 gap-2 text-xs">
-                        <label className="block sm:col-span-1 lg:col-span-1 xl:col-span-2">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-2 gap-2 text-xs">
+                        <label className="block sm:col-span-1 lg:col-span-2 min-w-0">
                           <span className="text-[#52575C]">Роль / Исполнитель</span>
-                          <input
-                            type="text"
+                          <AutoTextarea
+                            fontScale={fontScale}
                             value={step.role}
                             onChange={(e) =>
                               onUpdateStep(step.id, { role: e.target.value })
                             }
-                            className="mt-1 w-full min-h-[38px] sm:min-h-0 rounded-md border border-[#D5CFC5] bg-white px-2.5 py-1.5 text-xs text-[#16181A]"
+                            placeholder="Исполнитель..."
+                            className="mt-1 w-full rounded-md border border-[#D5CFC5] bg-white px-2.5 py-1.5 text-xs text-[#16181A] focus:border-[#181A1D] focus:outline-none"
                           />
                         </label>
-                        <label className="block">
+                        <label className="block min-w-0">
                           <span className="text-[#52575C]">Время (мин)</span>
                           <input
                             type="number"
@@ -223,7 +240,7 @@ export function ProcessTab({
                             className="mt-1 w-full min-h-[38px] sm:min-h-0 rounded-md border border-[#D5CFC5] bg-white px-2.5 py-1.5 text-xs text-[#16181A] tabular-nums"
                           />
                         </label>
-                        <label className="block">
+                        <label className="block min-w-0">
                           <span className="text-[#52575C]">Ручной труд (%)</span>
                           <input
                             type="number"
@@ -243,14 +260,14 @@ export function ProcessTab({
                       </div>
                     </div>
 
-                    <input
-                      type="text"
+                    <AutoTextarea
+                      fontScale={fontScale}
                       value={step.note}
                       onChange={(e) =>
                         onUpdateStep(step.id, { note: e.target.value })
                       }
                       placeholder="Комментарий к шагу..."
-                      className="w-full min-h-[38px] sm:min-h-0 rounded-md border border-[#EFECE5] bg-white px-2.5 py-1.5 text-xs text-[#52575C] focus:border-[#D5CFC5] focus:outline-none"
+                      className="w-full rounded-md border border-[#EFECE5] bg-white px-2.5 py-1.5 text-xs text-[#52575C] focus:border-[#D5CFC5] focus:outline-none"
                     />
                   </div>
 
@@ -259,9 +276,11 @@ export function ProcessTab({
                       <div className="flex lg:hidden justify-center py-1.5 text-[#9A6F1D]">
                         <ArrowDown className="w-4 h-4" aria-hidden="true" />
                       </div>
-                      <div className="hidden lg:flex items-center justify-center px-1 text-[#9A6F1D] shrink-0">
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                      </div>
+                      {!useGridTwoCols && (
+                        <div className="hidden lg:flex items-center justify-center px-1 text-[#9A6F1D] shrink-0">
+                          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        </div>
+                      )}
                     </>
                   )}
                 </div>

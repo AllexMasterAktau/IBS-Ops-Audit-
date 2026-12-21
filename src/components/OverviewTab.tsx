@@ -15,6 +15,7 @@ import {
   getRiskLevel,
 } from '../utils/calculations';
 import { INDUSTRY_OPTIONS } from '../data/presets';
+import { AutoTextarea } from './AutoTextarea';
 import { StatusPill } from './StatusPill';
 
 interface OverviewTabProps {
@@ -533,27 +534,27 @@ export function OverviewTab({
               <span>01. Контур «Цифры»</span>
             </div>
             <div className="space-y-1.5 text-sm">
-              <div className="flex justify-between gap-2">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                 <span className="text-[#52575C]">Текущие потери:</span>
                 <span className="font-medium tabular-nums">
                   {formatMoneyFromKzt(metrics.currentCostPerMonthKzt, currency, customRates)}
                   /мес
                 </span>
               </div>
-              <div className="flex justify-between gap-2">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                 <span className="text-[#52575C]">Время операции:</span>
                 <span className="font-medium tabular-nums">
                   {metrics.totalAsIsMinutes} → {metrics.totalToBeMinutes} мин
                 </span>
               </div>
-              <div className="flex justify-between gap-2">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                 <span className="text-[#52575C]">Чистый эффект:</span>
                 <span className={`font-semibold tabular-nums ${netToneClass}`}>
                   {formatMoneyFromKzt(metrics.netEffectPerMonthKzt, currency, customRates)}
                   /мес
                 </span>
               </div>
-              <div className="flex justify-between gap-2">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                 <span className="text-[#52575C]">Окупаемость / ROI:</span>
                 <span className="font-medium tabular-nums">
                   {formatPayback(metrics.paybackMonths)} ({formatRoiPct(metrics.roi12MonthsPct)})
@@ -609,38 +610,36 @@ export function OverviewTab({
 
             {editingDecision ? (
               <div className="space-y-2 text-xs">
-                <label className="block">
+                <label className="block min-w-0">
                   <span className="text-[#52575C]">Рекомендация:</span>
-                  <textarea
-                    rows={2}
+                  <AutoTextarea
+                    minRows={2}
                     value={audit.executiveDecision.recommendation}
                     onChange={(e) => onUpdateDecision('recommendation', e.target.value)}
-                    className="mt-1 w-full rounded-md border border-[#D5CFC5] bg-[#FCFBFA] px-2.5 py-1.5 text-xs text-[#16181A]"
+                    className="mt-1 w-full rounded-md border border-[#D5CFC5] bg-[#FCFBFA] px-2.5 py-1.5 text-xs text-[#16181A] focus:outline-none focus:border-[#181A1D]"
                   />
                 </label>
-                <label className="block">
+                <label className="block min-w-0">
                   <span className="text-[#52575C]">Следующий шаг:</span>
-                  <textarea
-                    rows={2}
+                  <AutoTextarea
+                    minRows={2}
                     value={audit.executiveDecision.nextStep}
                     onChange={(e) => onUpdateDecision('nextStep', e.target.value)}
-                    className="mt-1 w-full rounded-md border border-[#D5CFC5] bg-[#FCFBFA] px-2.5 py-1.5 text-xs text-[#16181A]"
+                    className="mt-1 w-full rounded-md border border-[#D5CFC5] bg-[#FCFBFA] px-2.5 py-1.5 text-xs text-[#16181A] focus:outline-none focus:border-[#181A1D]"
                   />
                 </label>
-                <div className="grid grid-cols-2 gap-2">
-                  <input
-                    type="text"
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <AutoTextarea
                     value={audit.executiveDecision.owner}
                     onChange={(e) => onUpdateDecision('owner', e.target.value)}
                     placeholder="Ответственный"
-                    className="rounded-md border border-[#D5CFC5] bg-[#FCFBFA] px-2 py-1 text-xs"
+                    className="w-full rounded-md border border-[#D5CFC5] bg-[#FCFBFA] px-2 py-1.5 text-xs text-[#16181A] focus:outline-none focus:border-[#181A1D]"
                   />
-                  <input
-                    type="text"
+                  <AutoTextarea
                     value={audit.executiveDecision.deadline}
                     onChange={(e) => onUpdateDecision('deadline', e.target.value)}
                     placeholder="Срок"
-                    className="rounded-md border border-[#D5CFC5] bg-[#FCFBFA] px-2 py-1 text-xs"
+                    className="w-full rounded-md border border-[#D5CFC5] bg-[#FCFBFA] px-2 py-1.5 text-xs text-[#16181A] focus:outline-none focus:border-[#181A1D]"
                   />
                 </div>
               </div>

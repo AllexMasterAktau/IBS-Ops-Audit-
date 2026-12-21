@@ -656,7 +656,7 @@ export default function App() {
                       !num ? 'text-[#C89B3C]' : 'opacity-85'
                     }`}
                   />
-                  <span className="truncate">{label}</span>
+                  <span className="leading-snug">{label}</span>
                 </button>
               );
             })}
@@ -678,7 +678,7 @@ export default function App() {
                 style={{ width: `${metrics.readinessIndex}%` }}
               />
             </div>
-            <div className="text-[11px] text-[#D1D5DB] truncate">
+            <div className="text-[11px] text-[#D1D5DB] leading-snug">
               {metrics.statusLabel}
             </div>
           </div>
@@ -743,16 +743,16 @@ export default function App() {
                 </button>
 
                 {/* Breadcrumbs (tablet & desktop) */}
-                <div className="hidden md:flex items-center gap-1.5 text-[12px] text-[#52575C] whitespace-nowrap shrink-0 mr-1">
+                <div className="hidden md:flex flex-wrap items-center gap-1.5 text-[12px] text-[#52575C] min-w-0 mr-1">
                   <button
                     type="button"
                     onClick={() => setActiveTab('home')}
-                    className="hover:text-[#16181A] transition-colors"
+                    className="hover:text-[#16181A] transition-colors shrink-0"
                   >
                     Главная
                   </button>
                   <span aria-hidden="true">/</span>
-                  <span className="font-medium text-[#16181A] truncate max-w-[170px] xl:max-w-none">
+                  <span className="font-medium text-[#16181A] leading-snug">
                     {activeTab === 'home'
                       ? 'Обзор возможностей'
                       : (() => {
@@ -1295,6 +1295,7 @@ export default function App() {
               hourlyRateKzt={activeAudit.roiInputs.hourlyRateKzt}
               currency={workspace.currency}
               customRates={customRates}
+              fontScale={workspace.fontScale}
               syncProcessToRoi={syncProcessToRoi}
               onToggleSync={setSyncProcessToRoi}
               onUpdateStep={(id, patch) =>
