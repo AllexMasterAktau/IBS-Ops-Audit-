@@ -9,7 +9,8 @@ export type AuditTabId =
   | 'process'
   | 'passport'
   | 'roi'
-  | 'risks';
+  | 'risks'
+  | 'guide';
 
 export type IndustryKey =
   | 'b2b_sales'

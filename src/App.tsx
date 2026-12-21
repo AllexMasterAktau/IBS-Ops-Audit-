@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   BarChart3,
+  BookOpen,
   Calculator,
   ChevronDown,
   ClipboardList,
@@ -24,6 +25,7 @@ import {
 } from 'lucide-react';
 import { BriefTab } from './components/BriefTab';
 import { ExchangeRateModal } from './components/ExchangeRateModal';
+import { GuideTab } from './components/GuideTab';
 import { HomeTab } from './components/HomeTab';
 import { OverviewTab } from './components/OverviewTab';
 import { PassportTab } from './components/PassportTab';
@@ -100,6 +102,7 @@ const NAV_ITEMS: {
   { id: 'passport', num: '04.', label: 'План оптимизации', Icon: Layers },
   { id: 'roi', num: '05.', label: 'Потери и экономия', Icon: Calculator },
   { id: 'risks', num: '06.', label: 'Риски и допущения', Icon: ShieldAlert },
+  { id: 'guide', num: '07.', label: 'Как пользоваться', Icon: BookOpen },
 ];
 
 function isValidFontScale(val: unknown): val is FontScaleLevel {
@@ -1431,6 +1434,8 @@ export default function App() {
               }
             />
           )}
+
+          {activeTab === 'guide' && <GuideTab onNavigateTab={setActiveTab} />}
         </main>
 
         {/* Bottom-right workspace attribution */}
